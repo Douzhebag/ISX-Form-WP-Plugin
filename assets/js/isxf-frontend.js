@@ -83,6 +83,35 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!form) return;
 
+        // --- Multiselect (dropdown + checkbox list) -------------------------
+
+        const multiselects = form.querySelectorAll('.isxf-multiselect');
+
+        function updateMultiselectText(details) {
+            const picked = Array.from(details.querySelectorAll('input:checked'), input => input.value);
+            const text = details.querySelector('.isxf-multiselect-text');
+            text.textContent = picked.length ? picked.join(', ') : details.dataset.placeholder;
+            details.classList.toggle('has-value', picked.length > 0);
+        }
+
+        multiselects.forEach(details => {
+            details.addEventListener('change', () => updateMultiselectText(details));
+            details.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && details.open) {
+                    details.open = false;
+                    details.querySelector('summary').focus();
+                }
+            });
+        });
+
+        if (multiselects.length) {
+            document.addEventListener('click', e => {
+                multiselects.forEach(details => {
+                    if (details.open && !details.contains(e.target)) details.open = false;
+                });
+            });
+        }
+
         // --- Inline field errors (Phase 2.6) -------------------------------
 
         function getFieldErrorEl(wrapper) {
@@ -116,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // A required field counts as empty when nothing is typed / picked / checked.
         function isFieldEmpty(wrapper) {
             const type = wrapper.dataset.type;
-            if (type === 'radio' || type === 'checkbox') {
+            if (type === 'radio' || type === 'checkbox' || type === 'multiselect') {
                 return wrapper.querySelectorAll('input:checked').length === 0;
             }
             const field = wrapper.querySelector('input, select, textarea');

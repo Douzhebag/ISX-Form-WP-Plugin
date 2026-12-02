@@ -120,6 +120,7 @@ class Admin {
                     'type_check_out'     => __( 'Check-out Date', 'insightx-form' ),
                     'type_radio'         => __( 'Radio (choose 1 option)', 'insightx-form' ),
                     'type_checkbox'      => __( 'Checkbox (choose multiple)', 'insightx-form' ),
+                    'type_multiselect'   => __( 'Dropdown + Checkbox (choose multiple)', 'insightx-form' ),
                     'type_heading'       => __( 'Heading (form heading)', 'insightx-form' ),
                 ],
             ]);

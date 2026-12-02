@@ -50,7 +50,7 @@
                             $input_class = 'isxf-date-check-out';
                         }
 
-                        $is_choice = ( $f['type'] === 'radio' || $f['type'] === 'checkbox' );
+                        $is_choice = in_array( $f['type'], [ 'radio', 'checkbox', 'multiselect' ], true );
                         $is_required = ( $f['required'] === 'yes' );
                         $field_id = 'isxf-field-' . $form_id . '-' . $f['name'];
                         $error_id = 'isxf-error-' . $form_id . '-' . $f['name'];
@@ -65,7 +65,7 @@
                                         <?php echo esc_html($f['label']); ?>
                                         <?php if ( $is_required ) echo '<span class="isxf-req-mark">*</span>'; ?>
                                     </legend>
-                                    <?php \ISXF\Template::render( 'frontend/fields/choice-group', [ 'f' => $f, 'options_array' => $options_array, 'is_required' => $is_required, 'error_id' => $error_id ] ); ?>
+                                    <?php \ISXF\Template::render( $f['type'] === 'multiselect' ? 'frontend/fields/multiselect' : 'frontend/fields/choice-group', [ 'f' => $f, 'options_array' => $options_array, 'is_required' => $is_required, 'error_id' => $error_id ] ); ?>
                                     <p class="isxf-field-error" id="<?php echo esc_attr($error_id); ?>" role="alert" hidden></p>
                                 </fieldset>
                             <?php else : ?>

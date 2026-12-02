@@ -53,6 +53,7 @@ class FrontendRenderTest extends WP_UnitTestCase {
                 [ 'type' => 'select', 'name' => 'topic', 'label' => 'Topic', 'required' => 'yes', 'options' => 'Sales, Support' ],
                 [ 'type' => 'radio', 'name' => 'channel', 'label' => 'Channel', 'required' => 'yes', 'options' => 'Email, Phone' ],
                 [ 'type' => 'checkbox', 'name' => 'interests', 'label' => 'Interests', 'required' => 'no', 'options' => 'News, Promo' ],
+                [ 'type' => 'multiselect', 'name' => 'rooms', 'label' => 'Rooms', 'required' => 'yes', 'options' => 'Room A, Room B', 'placeholder' => 'Pick rooms' ],
             ]
         );
 
@@ -106,12 +107,22 @@ class FrontendRenderTest extends WP_UnitTestCase {
 
     public function test_choice_groups_use_fieldset_and_legend(): void {
         $this->assertSame(
-            2,
+            3,
             substr_count( $this->html, '<fieldset class="isxf-choice-fieldset">' ),
-            'Radio and checkbox groups must each render a fieldset'
+            'Radio, checkbox and multiselect groups must each render a fieldset'
         );
         $this->assertStringContainsString( '<legend class="isxf-field-label isxf-choice-legend">', $this->html );
         $this->assertStringContainsString( 'aria-required="true" aria-describedby="isxf-error-' . $this->form_id . '-channel"', $this->html );
+    }
+
+    public function test_multiselect_renders_dropdown_checkbox_list(): void {
+        $this->assertStringContainsString( 'data-type="multiselect" data-required="yes"', $this->html );
+        $this->assertStringContainsString( '<details class="isxf-multiselect" data-placeholder="Pick rooms">', $this->html );
+        $this->assertStringContainsString( '<span class="isxf-multiselect-text">Pick rooms</span>', $this->html );
+        // Posts as name[] like the checkbox type, so SubmissionController implodes it unchanged.
+        $this->assertSame( 2, substr_count( $this->html, 'name="rooms[]"' ) );
+        $this->assertStringContainsString( 'value="Room B" aria-required="true" aria-describedby="isxf-error-' . $this->form_id . '-rooms"', $this->html );
+        $this->assertStringContainsString( '<p class="isxf-field-error" id="isxf-error-' . $this->form_id . '-rooms" role="alert" hidden></p>', $this->html );
     }
 
     public function test_submit_button_has_hint_and_describedby(): void {

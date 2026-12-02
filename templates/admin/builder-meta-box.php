@@ -132,6 +132,7 @@
                                         <option value="select" <?php selected($field['type'], 'select'); ?>>Select (Dropdown)</option>
                                         <option value="radio" <?php selected($field['type'], 'radio'); ?>><?php esc_html_e( 'Radio (choose 1 option)', 'insightx-form' ); ?></option>
                                         <option value="checkbox" <?php selected($field['type'], 'checkbox'); ?>><?php esc_html_e( 'Checkbox (choose multiple)', 'insightx-form' ); ?></option>
+                                        <option value="multiselect" <?php selected($field['type'], 'multiselect'); ?>><?php esc_html_e( 'Dropdown + Checkbox (choose multiple)', 'insightx-form' ); ?></option>
                                         <option value="heading" <?php selected($field['type'], 'heading'); ?>><?php esc_html_e( 'Heading (form heading)', 'insightx-form' ); ?></option>
                                     </select>
                                 </td>

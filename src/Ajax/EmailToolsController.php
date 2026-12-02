@@ -176,6 +176,7 @@ class EmailToolsController extends AbstractAjaxController {
             case 'select':
             case 'radio':
             case 'checkbox':
+            case 'multiselect':
                 return sanitize_text_field( $this->first_option( $field['options'] ) );
             case 'textarea':
                 return sanitize_textarea_field( __( 'This is a sample message so you can preview the email content.', 'insightx-form' ) );

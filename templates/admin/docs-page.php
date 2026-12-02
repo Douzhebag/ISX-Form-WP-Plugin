@@ -59,6 +59,7 @@
                             <tr><td>Number</td><td><?php esc_html_e( 'Numbers', 'insightx-form' ); ?></td></tr>
                             <tr><td>Date / Check-in / Check-out</td><td><?php esc_html_e( 'Date picker (Check-in/out are linked automatically)', 'insightx-form' ); ?></td></tr>
                             <tr><td>Select / Radio / Checkbox</td><td><?php esc_html_e( 'Options — enter them separated by commas, e.g.', 'insightx-form' ); ?> <code>ห้อง A, ห้อง B</code></td></tr>
+                            <tr><td>Dropdown + Checkbox</td><td><?php esc_html_e( 'Dropdown that opens a checkbox list (choose multiple). Options are comma-separated like Select; Placeholder sets the closed-state text', 'insightx-form' ); ?></td></tr>
                             <tr><td>Heading</td><td><?php esc_html_e( 'Group heading (not submitted)', 'insightx-form' ); ?></td></tr>
                         </table>
                         <div class="tip-box"><?php esc_html_e( '💡 Drag the ☰ icon to reorder fields. Set Width to 50% to place two fields side by side', 'insightx-form' ); ?></div>

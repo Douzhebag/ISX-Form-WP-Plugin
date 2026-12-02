@@ -285,13 +285,13 @@
                 var placeholderInput = tr.find('.field-placeholder-input');
                 var requiredSelect = tr.find('.field-required-select');
 
-                if (['select', 'radio', 'checkbox'].indexOf(type) !== -1) {
+                if (['select', 'radio', 'checkbox', 'multiselect'].indexOf(type) !== -1) {
                     optionsInput.prop('disabled', false).prop('placeholder', isxf_admin_env.i18n.options_example).css('opacity', '1');
                 } else {
                     optionsInput.prop('disabled', true).prop('placeholder', isxf_admin_env.i18n.options_none).val('').css('opacity', '0.3');
                 }
 
-                if (['text', 'textarea', 'email', 'tel', 'number', 'date', 'check_in', 'check_out', 'select'].indexOf(type) !== -1) {
+                if (['text', 'textarea', 'email', 'tel', 'number', 'date', 'check_in', 'check_out', 'select', 'multiselect'].indexOf(type) !== -1) {
                     placeholderInput.prop('disabled', false).prop('placeholder', isxf_admin_env.i18n.placeholder_sample).css('opacity', '1');
                 } else {
                     placeholderInput.prop('disabled', true).prop('placeholder', isxf_admin_env.i18n.placeholder_none).val('').css('opacity', '0.3');
@@ -325,6 +325,7 @@
                     '<option value="select">Select (Dropdown)</option>' +
                     '<option value="radio">' + isxf_admin_env.i18n.type_radio + '</option>' +
                     '<option value="checkbox">' + isxf_admin_env.i18n.type_checkbox + '</option>' +
+                    '<option value="multiselect">' + isxf_admin_env.i18n.type_multiselect + '</option>' +
                     '<option value="heading">' + isxf_admin_env.i18n.type_heading + '</option>' +
                     '</select></td>' +
                     '<td><input type="text" name="isxf_fields[' + r + '][placeholder]" class="field-placeholder-input" placeholder="' + isxf_admin_env.i18n.placeholder_sample + '" style="width:100%;"></td>' +
