@@ -541,13 +541,11 @@ msgstr ""
 msgid "Submission successful! A confirmation email has been sent to %s"
 msgstr ""
 
-#. translators: %s: email error details.
-#: src/Ajax/SubmissionController.php:182
-#, php-format
-msgid "Your data has been saved, but the email could not be sent: %s"
+#: src/Ajax/SubmissionController.php:181
+msgid "Your data has been saved, but the email could not be sent."
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:184
+#: src/Ajax/SubmissionController.php:183
 msgid "Your data has been saved successfully."
 msgstr ""
 

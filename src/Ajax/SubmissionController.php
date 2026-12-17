@@ -176,10 +176,9 @@ class SubmissionController extends AbstractAjaxController {
             wp_send_json_success( [ 'message' => $msg ] );
         } else {
             if ( ! empty( $this->mail_errors ) ) {
-                $error_message = implode( '; ', $this->mail_errors );
+                // Public endpoint: SMTP errors carry the admin address, so they only go to the log.
                 isxf_log_error( 'Email failed for form #' . $form_id . ': ' . implode( '; ', $this->mail_error_details ) );
-                /* translators: %s: email error details. */
-                wp_send_json_error( [ 'message' => sprintf( __( 'Your data has been saved, but the email could not be sent: %s', 'insightx-form' ), esc_html( $error_message ) ) ] );
+                wp_send_json_error( [ 'message' => __( 'Your data has been saved, but the email could not be sent.', 'insightx-form' ) ] );
             } else {
                 wp_send_json_success( [ 'message' => __( 'Your data has been saved successfully.', 'insightx-form' ) ] );
             }

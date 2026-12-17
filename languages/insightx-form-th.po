@@ -545,13 +545,11 @@ msgstr "ส่งข้อมูลสำเร็จ!"
 msgid "Submission successful! A confirmation email has been sent to %s"
 msgstr "ส่งข้อมูลสำเร็จ! อีเมลยืนยันถูกส่งไปที่ %s"
 
-#. translators: %s: email error details.
-#: src/Ajax/SubmissionController.php:182
-#, php-format
-msgid "Your data has been saved, but the email could not be sent: %s"
-msgstr "บันทึกข้อมูลแล้ว แต่ส่งอีเมลไม่ผ่าน: %s"
+#: src/Ajax/SubmissionController.php:181
+msgid "Your data has been saved, but the email could not be sent."
+msgstr "บันทึกข้อมูลแล้ว แต่ส่งอีเมลไม่ผ่าน"
 
-#: src/Ajax/SubmissionController.php:184
+#: src/Ajax/SubmissionController.php:183
 msgid "Your data has been saved successfully."
 msgstr "บันทึกข้อมูลเรียบร้อยแล้ว"
 

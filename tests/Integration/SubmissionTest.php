@@ -207,4 +207,29 @@ class SubmissionTest extends WP_Ajax_UnitTestCase {
         // Rate-limit transient must be armed after a successful submission.
         $this->assertNotFalse( get_transient( 'isxf_limit_' . md5( '127.0.0.1' ) ) );
     }
+
+    public function test_mail_failure_does_not_leak_smtp_details(): void {
+        update_option( 'isxf_admin_notify_enable', 'yes' );
+        update_option( 'isxf_admin_notify_email', 'private-admin@example.com' );
+
+        $failed_to = [];
+        add_filter(
+            'pre_wp_mail',
+            function ( $return, $atts ) use ( &$failed_to ) {
+                $failed_to[] = $atts['to'];
+                do_action( 'wp_mail_failed', new WP_Error( 'wp_mail_failed', "SMTP Error: {$atts['to']}: the account's plan" ) );
+                return false;
+            },
+            10,
+            2
+        );
+
+        $this->post_valid_submission();
+        $response = $this->handle_ajax();
+
+        $this->assertContains( 'private-admin@example.com', $failed_to, 'The admin email must have been attempted' );
+        $this->assertFalse( $response['success'] );
+        // Exact match: no recipient address, SMTP reply or HTML entity reaches the visitor.
+        $this->assertSame( 'บันทึกข้อมูลแล้ว แต่ส่งอีเมลไม่ผ่าน', $response['data']['message'] );
+    }
 }
