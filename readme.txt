@@ -3,7 +3,7 @@ Tags: forms, contact form, email, entries, form builder
 Requires at least: 7.0
 Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 0.15.1
+Stable tag: 0.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,7 @@ InsightX Form คือระบบฟอร์มสำหรับธุรก
 = ส่งอีเมล =
 
 * ส่งผ่าน SMTP ได้ทั้ง Username / Password (มี preset สำหรับ Resend และ Cloudflare) หรือ OAuth2 ของ Google แบบไม่ต้องเก็บรหัสผ่าน
+* กดทดสอบหรือยกเลิกการเชื่อมต่อ SMTP ได้จากหน้าตั้งค่า พร้อมป้ายแสดงผลทดสอบล่าสุด
 * ส่งอีเมลตอบกลับลูกค้าและแจ้งเตือนผู้ดูแลอัตโนมัติ
 * เลือก template สำเร็จรูป (booking / inquiry) หรือเขียนเองด้วย merge tag เช่น `{site_name}`, `{all_fields}`, `{field:ชื่อ}`
 * ดูตัวอย่างอีเมลและส่งอีเมลทดสอบหาตัวเองได้ก่อนใช้งานจริง

@@ -23,8 +23,7 @@
     var settingsForm = document.querySelector('.isxf-settings form[action="options.php"]');
     if (settingsForm) {
         var saveTimer = null;
-        var saveInProgress = false;
-        var saveAgain = false;
+        var saveQueue = Promise.resolve();
         var saveToast = document.createElement('div');
         saveToast.className = 'isxf-settings-toast';
         saveToast.setAttribute('role', 'status');
@@ -44,13 +43,7 @@
             }
         };
 
-        var saveSettings = function () {
-            if (saveInProgress) {
-                saveAgain = true;
-                return;
-            }
-            saveInProgress = true;
-            saveAgain = false;
+        var postSettings = function () {
             showSaveToast(isxf_admin_env.i18n.settings_saving, 'saving');
 
             var fd = new FormData();
@@ -66,17 +59,23 @@
                 }
             });
 
-            fetch(isxf_admin_env.ajax_url, { method: 'POST', body: fd })
+            return fetch(isxf_admin_env.ajax_url, { method: 'POST', body: fd })
                 .then(function (response) { return response.json(); })
                 .then(function (data) {
                     if (data.success) showSaveToast(isxf_admin_env.i18n.settings_saved, 'success');
                     else showSaveToast(data.data && data.data.message ? data.data.message : isxf_admin_env.i18n.settings_save_failed, 'error');
+                    return !!data.success;
                 })
-                .catch(function () { showSaveToast(isxf_admin_env.i18n.settings_save_failed, 'error'); })
-                .finally(function () {
-                    saveInProgress = false;
-                    if (saveAgain) saveSettings();
+                .catch(function () {
+                    showSaveToast(isxf_admin_env.i18n.settings_save_failed, 'error');
+                    return false;
                 });
+        };
+
+        // Saves run one after another; resolves to true once this one is stored.
+        var saveSettings = function () {
+            saveQueue = saveQueue.then(postSettings);
+            return saveQueue;
         };
 
         var queueSettingsSave = function () {
@@ -92,7 +91,7 @@
         });
         window.isxfSaveSettingsNow = function () {
             window.clearTimeout(saveTimer);
-            saveSettings();
+            return saveSettings();
         };
     }
 
@@ -166,7 +165,9 @@
     // checked) + the reason under the button when it failed.
     var smtpConnectBtn = document.getElementById('isxf-test-smtp-connection-btn');
     var smtpBadge = document.getElementById('isxf-smtp-badge');
+    var smtpDisconnectBtn = document.getElementById('isxf-smtp-disconnect-btn');
     var setSmtpBadge = function (state, text) {
+        if (smtpDisconnectBtn) smtpDisconnectBtn.hidden = (state !== 'ok');
         if (!smtpBadge) return;
         smtpBadge.setAttribute('data-state', state);
         smtpBadge.querySelector('.isxf-conn-badge-text').textContent = text;
@@ -179,16 +180,24 @@
             smtpConnectResult.textContent = text || '';
             smtpConnectResult.hidden = !text;
         };
+        var postSmtpAction = function (action) {
+            var fd = new FormData();
+            fd.append('action', action);
+            fd.append('nonce', isxf_admin_env.smtp_connection_nonce);
+            return fetch(isxf_admin_env.ajax_url, { method: 'POST', body: fd })
+                .then(function (response) { return response.json(); });
+        };
         smtpConnectBtn.addEventListener('click', function () {
             smtpConnectBtn.disabled = true;
             smtpConnectBtn.textContent = i18n.checking_smtp_connection;
             setSmtpBadge('checking', i18n.smtp_checking);
             showReason('');
-            var fd = new FormData();
-            fd.append('action', 'isxf_test_smtp_connection');
-            fd.append('nonce', isxf_admin_env.smtp_connection_nonce);
-            fetch(isxf_admin_env.ajax_url, { method: 'POST', body: fd })
-                .then(function (response) { return response.json(); })
+            // The check reads the saved settings, so store what is on screen first.
+            window.isxfSaveSettingsNow()
+                .then(function (saved) {
+                    if (!saved) return { success: false, data: { message: i18n.settings_save_failed } };
+                    return postSmtpAction('isxf_test_smtp_connection');
+                })
                 .then(function (data) {
                     var message = data && data.data && data.data.message ? data.data.message : i18n.conn_error;
                     if (data && data.success) {
@@ -205,6 +214,33 @@
                 .finally(function () {
                     smtpConnectBtn.disabled = false;
                     smtpConnectBtn.textContent = smtpConnectLabel;
+                });
+        });
+
+        if (smtpDisconnectBtn) smtpDisconnectBtn.addEventListener('click', function () {
+            if (!window.confirm(i18n.confirm_smtp_disconnect)) return;
+            var passField = document.querySelector('input[name="isxf_smtp_pass"]');
+            var enableField = document.querySelector('input[name="isxf_smtp_enable"]');
+            smtpConnectBtn.disabled = smtpDisconnectBtn.disabled = true;
+            showReason('');
+            // Empty the field and flush pending saves first, so no autosave can
+            // store the password again after it has been deleted.
+            passField.value = '';
+            window.isxfSaveSettingsNow()
+                .then(function () { return postSmtpAction('isxf_disconnect_smtp'); })
+                .then(function (data) {
+                    if (!data || !data.success) {
+                        showReason(data && data.data && data.data.message ? data.data.message : i18n.conn_error);
+                        return;
+                    }
+                    passField.placeholder = '';
+                    enableField.checked = false;
+                    setSmtpBadge('idle', i18n.smtp_disconnected);
+                    smtpConnectBtn.focus(); // the focused button has just been hidden
+                })
+                .catch(function () { showReason(i18n.conn_error); })
+                .finally(function () {
+                    smtpConnectBtn.disabled = smtpDisconnectBtn.disabled = false;
                 });
         });
     }

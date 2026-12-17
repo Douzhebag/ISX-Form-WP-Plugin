@@ -99,6 +99,8 @@ class Admin {
                     'smtp_connected'     => __( 'Connected successfully', 'insightx-form' ),
                     'smtp_failed'        => __( 'Connection failed', 'insightx-form' ),
                     'smtp_not_checked'   => __( 'Not checked yet', 'insightx-form' ),
+                    'smtp_disconnected'  => __( 'SMTP disconnected', 'insightx-form' ),
+                    'confirm_smtp_disconnect' => __( 'Disconnect SMTP? The saved password / API key will be deleted and SMTP will be turned off.', 'insightx-form' ),
                     'settings_saving' => __( 'กำลังบันทึกการตั้งค่า…', 'insightx-form' ),
                     'settings_saved' => __( 'บันทึกการตั้งค่าสำเร็จ', 'insightx-form' ),
                     'settings_save_failed' => __( 'บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง', 'insightx-form' ),

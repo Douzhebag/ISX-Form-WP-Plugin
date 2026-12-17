@@ -171,6 +171,9 @@
                                 <button type="button" id="isxf-test-smtp-connection-btn" class="button button-primary isxf-btn">
                                     <?php esc_html_e( 'Connect', 'insightx-form' ); ?>
                                 </button>
+                                <button type="button" id="isxf-smtp-disconnect-btn" class="button isxf-btn-secondary"<?php echo $smtp_check['state'] === 'ok' ? '' : ' hidden'; ?>>
+                                    <?php esc_html_e( 'Disconnect', 'insightx-form' ); ?>
+                                </button>
                                 <p id="isxf-test-smtp-connection-result" class="isxf-smtp-reason"<?php echo $smtp_check['state'] === 'error' ? '' : ' hidden'; ?>><?php echo esc_html( $smtp_check['message'] ); ?></p>
                             </div>
 

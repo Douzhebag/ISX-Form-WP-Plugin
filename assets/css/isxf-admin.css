@@ -10,6 +10,11 @@
   margin-top: 14px;
 }
 
+/* WP's .button sets display, which would beat the hidden attribute. */
+.isxf-settings .isxf-smtp-connection-test .button[hidden] {
+  display: none;
+}
+
 .isxf-settings .isxf-smtp-status:not([hidden]) {
   display: inline-flex;
   align-items: center;

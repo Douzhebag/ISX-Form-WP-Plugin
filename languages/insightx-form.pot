@@ -71,6 +71,14 @@ msgstr ""
 msgid "Connection failed"
 msgstr ""
 
+#: src/Admin.php src/Ajax/SettingsController.php
+msgid "SMTP disconnected"
+msgstr ""
+
+#: src/Admin.php
+msgid "Disconnect SMTP? The saved password / API key will be deleted and SMTP will be turned off."
+msgstr ""
+
 #: src/Admin.php:101
 #: templates/admin/settings-page.php:71
 msgid "Not checked yet"

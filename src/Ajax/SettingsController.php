@@ -23,6 +23,7 @@ class SettingsController extends AbstractAjaxController {
         add_action( 'wp_ajax_isxf_save_settings', [ $this, 'handle_save_settings' ] );
         add_action( 'wp_ajax_isxf_send_test_email', [ $this, 'handle_test_email' ] );
         add_action( 'wp_ajax_isxf_test_smtp_connection', [ $this, 'handle_test_smtp_connection' ] );
+        add_action( 'wp_ajax_isxf_disconnect_smtp', [ $this, 'handle_disconnect_smtp' ] );
     }
 
     /** Save the global settings form through the registered WordPress sanitizers. */
@@ -146,11 +147,32 @@ class SettingsController extends AbstractAjaxController {
      * Fingerprint of everything the connection depends on — a stored result
      * only counts while this still matches.
      *
+     * The password is decrypted first: every save encrypts it with a new random
+     * IV, so the stored value differs even when the password is the same. The
+     * salted wp_hash() keeps the result useless for guessing the password.
+     *
      * @return string
      */
     public static function smtp_config_hash() {
-        $keys = [ 'isxf_smtp_enable', 'isxf_smtp_auth_method', 'isxf_smtp_host', 'isxf_smtp_port', 'isxf_smtp_user', 'isxf_smtp_pass', 'isxf_smtp_oauth_connected' ];
-        return md5( (string) wp_json_encode( array_map( 'get_option', $keys ) ) );
+        $keys = [ 'isxf_smtp_enable', 'isxf_smtp_auth_method', 'isxf_smtp_host', 'isxf_smtp_port', 'isxf_smtp_user', 'isxf_smtp_oauth_connected' ];
+        $values   = array_map( 'get_option', $keys );
+        $values[] = Crypto::decrypt( get_option( 'isxf_smtp_pass', '' ) );
+        return wp_hash( (string) wp_json_encode( $values ) );
+    }
+
+    /**
+     * Forget the saved SMTP password and turn SMTP off, so mail goes back to
+     * WordPress' default transport. Host, port, username and sender are kept.
+     */
+    public function handle_disconnect_smtp() {
+        check_ajax_referer( 'isxf_smtp_connection_nonce', 'nonce' );
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'insightx-form' ) ] );
+        }
+        delete_option( 'isxf_smtp_pass' );
+        delete_option( 'isxf_smtp_last_check' );
+        update_option( 'isxf_smtp_enable', '' );
+        wp_send_json_success( [ 'message' => __( 'SMTP disconnected', 'insightx-form' ) ] );
     }
 
     public function handle_test_email() {

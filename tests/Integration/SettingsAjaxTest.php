@@ -192,6 +192,62 @@ class SettingsAjaxTest extends WP_Ajax_UnitTestCase {
         $this->assertSame( \ISXF\Ajax\SettingsController::smtp_config_hash(), $last['hash'] );
     }
 
+    public function test_saving_the_same_password_again_keeps_the_check_valid(): void {
+        $settings = [ 'isxf_smtp_enable' => 'yes', 'isxf_smtp_host' => 'smtp.example.com', 'isxf_smtp_pass' => 'secret' ];
+        $this->save( $settings );
+        $hash   = \ISXF\Ajax\SettingsController::smtp_config_hash();
+        $stored = get_option( 'isxf_smtp_pass' );
+
+        $this->save( $settings );
+        $this->assertNotSame( $stored, get_option( 'isxf_smtp_pass' ), 'Re-encrypted with a new IV' );
+        $this->assertSame( $hash, \ISXF\Ajax\SettingsController::smtp_config_hash() );
+
+        $this->save( [ 'isxf_smtp_pass' => 'other' ] + $settings );
+        $this->assertNotSame( $hash, \ISXF\Ajax\SettingsController::smtp_config_hash(), 'A new password needs a new check' );
+
+        $this->save( [ 'isxf_smtp_host' => 'smtp2.example.com' ] + $settings );
+        $this->assertNotSame( $hash, \ISXF\Ajax\SettingsController::smtp_config_hash(), 'A new host needs a new check' );
+    }
+
+    /* ---------- disconnect ---------- */
+
+    public function test_disconnect_deletes_the_password_and_turns_smtp_off(): void {
+        $this->save( [ 'isxf_smtp_enable' => 'yes', 'isxf_smtp_host' => 'smtp.example.com', 'isxf_smtp_pass' => 'secret' ] );
+        update_option( 'isxf_smtp_last_check', [ 'ok' => true ] );
+        $_POST = [ 'nonce' => wp_create_nonce( 'isxf_smtp_connection_nonce' ) ];
+
+        $response = $this->handle_ajax( 'isxf_disconnect_smtp' );
+
+        $this->assertTrue( $response['success'] );
+        $this->assertFalse( get_option( 'isxf_smtp_pass' ) );
+        $this->assertFalse( get_option( 'isxf_smtp_last_check' ) );
+        $this->assertSame( '', get_option( 'isxf_smtp_enable' ) );
+        $this->assertSame( 'smtp.example.com', get_option( 'isxf_smtp_host' ), 'The other settings are kept' );
+    }
+
+    public function test_disconnect_requires_manage_options(): void {
+        $this->save( [ 'isxf_smtp_pass' => 'secret' ] );
+        wp_set_current_user( self::factory()->user->create( [ 'role' => 'editor' ] ) );
+        $_POST = [ 'nonce' => wp_create_nonce( 'isxf_smtp_connection_nonce' ) ];
+
+        $response = $this->handle_ajax( 'isxf_disconnect_smtp' );
+
+        $this->assertFalse( $response['success'] );
+        $this->assertSame( 'secret', Crypto::decrypt( get_option( 'isxf_smtp_pass' ) ) );
+    }
+
+    public function test_disconnect_requires_nonce(): void {
+        update_option( 'isxf_smtp_pass', Crypto::encrypt( 'secret' ) );
+        $_POST = [];
+
+        try {
+            $this->_handleAjax( 'isxf_disconnect_smtp' );
+            $this->fail( 'A request without a nonce must be refused' );
+        } catch ( WPAjaxDieStopException $e ) {
+            $this->assertSame( 'secret', Crypto::decrypt( get_option( 'isxf_smtp_pass' ) ) );
+        }
+    }
+
     public function test_unreachable_server_gets_a_readable_reason(): void {
         update_option( 'isxf_smtp_enable', 'yes' );
         update_option( 'isxf_smtp_auth_method', 'password' );

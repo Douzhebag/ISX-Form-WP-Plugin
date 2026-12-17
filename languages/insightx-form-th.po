@@ -70,6 +70,14 @@ msgstr "เชื่อมต่อสำเร็จ"
 msgid "Connection failed"
 msgstr "เชื่อมต่อไม่สำเร็จ"
 
+#: src/Admin.php src/Ajax/SettingsController.php
+msgid "SMTP disconnected"
+msgstr "ยกเลิกการเชื่อมต่อแล้ว"
+
+#: src/Admin.php
+msgid "Disconnect SMTP? The saved password / API key will be deleted and SMTP will be turned off."
+msgstr "ยกเลิกการเชื่อมต่อ SMTP ใช่ไหม? ระบบจะลบรหัสผ่าน / API key ที่บันทึกไว้ และปิดการใช้งาน SMTP"
+
 #: src/Admin.php:101 templates/admin/settings-page.php:71
 msgid "Not checked yet"
 msgstr "ยังไม่ได้ทดสอบ"
@@ -2060,7 +2068,7 @@ msgstr "เชื่อมต่อแล้ว"
 
 #: templates/admin/settings-page.php:170
 msgid "Disconnect"
-msgstr "ตัดการเชื่อมต่อ"
+msgstr "ยกเลิกการเชื่อมต่อ"
 
 #: templates/admin/settings-page.php:174
 msgid "Not connected"
