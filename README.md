@@ -4,7 +4,7 @@
 
 ระบบฟอร์มและจัดการข้อมูลลูกค้าสำหรับธุรกิจ — สร้างฟอร์มง่าย ส่งอีเมลอัตโนมัติ (รองรับ OAuth2) จัดการข้อมูลครบจบในที่เดียว
 
-**Version:** 0.16.0
+**Version:** 0.17.0
 **Author:** [InsightX](https://www.insightx.in.th)
 
 ---
@@ -85,7 +85,7 @@ wp-content/plugins/insightx-form/advanced-secure-form.php
 
 1. ไปที่ **InsightX Form → สร้างฟอร์มใหม่**
 2. ตั้ง **ชื่อฟอร์ม** (เช่น "แบบฟอร์มจองห้องพัก")
-3. เพิ่มฟิลด์ที่ต้องการ — รองรับ 12 ประเภท:
+3. เพิ่มฟิลด์ที่ต้องการ — รองรับ 13 ประเภท:
 
 | ประเภทฟิลด์    | คำอธิบาย                                                                                                               |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -101,6 +101,7 @@ wp-content/plugins/insightx-form/advanced-secure-form.php
 | Radio          | เลือกได้ 1 ข้อ                                                                                                         |
 | Checkbox       | เลือกได้หลายข้อ (ส่งข้อมูลเป็น array)                                                                                  |
 | Dropdown + Checkbox | กดแล้วกางเป็นรายการ checkbox เลือกได้หลายข้อ (ใช้ Placeholder เป็นข้อความตอนยังไม่เลือก) |
+| File upload    | แนบไฟล์ 1 ไฟล์ ใส่ชนิดที่รับในช่องตัวเลือก เช่น `pdf, jpg` (เว้นว่าง = pdf, jpg, jpeg, png) ไฟล์แนบไปกับอีเมลแจ้งเตือนผู้ดูแล |
 | Heading        | หัวข้อแบ่งกลุ่มฟิลด์ (ไม่ส่งข้อมูล ไม่นับเป็น field ที่ต้องกรอก)                                                       |
 
 4. สำหรับ Select / Radio / Checkbox / Dropdown + Checkbox ให้กรอกตัวเลือกคั่นด้วยลูกน้ำ `,`
@@ -115,7 +116,7 @@ wp-content/plugins/insightx-form/advanced-secure-form.php
 
 > **Tips:** ลากไอคอน ☰ เพื่อเรียงลำดับฟิลด์ กดปุ่ม ❌ เพื่อลบฟิลด์
 
-**ข้อจำกัดที่ควรรู้ก่อนออกแบบฟอร์ม:** ไม่รองรับ field ประเภทอัปโหลดไฟล์, ไม่มี conditional logic (ซ่อน/แสดง field ตามค่าของ field อื่น), ไม่มี custom validation pattern ต่อ field (เช็คได้แค่ required หรือไม่), และฟอร์มแสดงเป็นหน้าเดียวเสมอ (ไม่รองรับ multi-step/wizard) — ดูรายละเอียดเพิ่มที่ [ข้อจำกัดที่ทราบอยู่แล้ว](#️-ข้อจำกัดที่ทราบอยู่แล้ว)
+**ข้อจำกัดที่ควรรู้ก่อนออกแบบฟอร์ม:** ไม่มี conditional logic (ซ่อน/แสดง field ตามค่าของ field อื่น), ไม่มี custom validation pattern ต่อ field (เช็คได้แค่ required หรือไม่), และฟอร์มแสดงเป็นหน้าเดียวเสมอ (ไม่รองรับ multi-step/wizard) — ดูรายละเอียดเพิ่มที่ [ข้อจำกัดที่ทราบอยู่แล้ว](#️-ข้อจำกัดที่ทราบอยู่แล้ว)
 
 ---
 
@@ -178,6 +179,7 @@ Asset (CSS/JS) โหลดเฉพาะหน้าที่มี shortcode 
 
 - เปิดสวิตช์ **"อีเมล (SMTP)"** แล้วระบุอีเมลผู้รับ (หากเว้นว่าง จะส่งไปที่อีเมลแอดมินของ WordPress)
 - ระบบบันทึกตัวเลือกและอีเมลผู้รับอัตโนมัติหลังแก้ไข
+- ฟอร์มที่ต้องส่งคนละแผนก ตั้ง **"ส่งข้อมูลของฟอร์มนี้ไปที่"** ในหน้าแก้ไขฟอร์ม ฟอร์มนั้นจะส่งไปที่อีเมลนี้แทนค่ารวม แม้ปิดสวิตช์ไว้
 - เมื่อมีผู้ส่งฟอร์ม แอดมินจะได้รับ Email แจ้งเตือนทันที (ตั้ง `Reply-To` เป็นอีเมลลูกค้าอัตโนมัติ ตอบกลับได้ทันทีจากอีเมล)
 
 **💬 LINE OA**
@@ -525,6 +527,7 @@ libs/plugin-update-checker/     bundled library สำหรับ auto-update �
 | `form_id`      | `bigint(20)` NOT NULL                           | อ้างถึง post ID ของ `isxf_form`                                                                    |
 | `form_title`   | `text` NOT NULL                                 | snapshot ชื่อฟอร์มตอนส่ง (ไม่ join กับ posts table — ฟอร์มลบ/เปลี่ยนชื่อภายหลังไม่กระทบข้อมูลเก่า) |
 | `entry_data`   | `longtext` NOT NULL                             | JSON (`{label: value}` ของทุกฟิลด์, unicode ไม่ escape)                                            |
+| `entry_files`  | `longtext` NULL                                 | JSON รายการไฟล์แนบ (`label`, `name`, `file`, `size`) |
 | `user_ip`      | `varchar(100)` DEFAULT `''` NOT NULL            | รองรับตรวจจาก header ผ่าน proxy/Cloudflare                                                         |
 | `entry_status` | `varchar(20)` DEFAULT `'new'` NOT NULL          | `new` / `in_progress` / `done` / `junk`                                                            |
 | `admin_note`   | `text` DEFAULT `''` NOT NULL                    |                                                                                                    |
@@ -587,7 +590,8 @@ isxf_admin_notify_enable, isxf_admin_notify_email
 
 ## ⚠️ ข้อจำกัดที่ทราบอยู่แล้ว
 
-- **ไม่รองรับ field อัปโหลดไฟล์** — ฟอร์มไม่มี field type สำหรับให้ผู้ใช้แนบไฟล์
+- **ช่องอัปโหลดรับได้ช่องละ 1 ไฟล์** — รวมทุกช่องไม่เกิน 10 MB เพราะส่งเป็นไฟล์แนบในอีเมล
+- **โฟลเดอร์ `uploads/isxf-private/`** — ไฟล์ใช้ชื่อสุ่มและปิดด้วย `.htaccess` ถ้าใช้ nginx ให้เพิ่ม `location ^~ /wp-content/uploads/isxf-private/ { deny all; }`
 - **ไม่มี conditional logic** — ไม่สามารถซ่อน/แสดง field ตามค่าของ field อื่นได้
 - **ไม่มี custom validation pattern ต่อ field** — เช็คได้แค่ required/ไม่ required เท่านั้น (ไม่ validate รูปแบบ เช่น regex เฉพาะ)
 - **ไม่รองรับ multi-step form** — ฟอร์มแสดงเป็นหน้าเดียวเสมอ ไม่มีระบบแบ่งขั้นตอน (wizard)

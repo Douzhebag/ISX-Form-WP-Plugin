@@ -2,6 +2,8 @@
 
 namespace ISXF\Ajax;
 
+use ISXF\Files;
+
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /**
@@ -23,7 +25,22 @@ class SubmissionController extends AbstractAjaxController {
     public function handle_secure_submission() {
         check_ajax_referer( 'isxf_secure_nonce', 'isxf_nonce' );
 
-        if ( ! empty( $_POST['isxf_website_url_trap'] ) ) wp_send_json_success( [ 'message' => 'Success' ] );
+        $result = $this->process( intval( $_POST['isxf_form_id'] ?? 0 ), $this->get_client_ip() );
+        if ( is_wp_error( $result ) ) {
+            wp_send_json_error( [ 'message' => $result->get_error_message() ] );
+        }
+        wp_send_json_success( [ 'message' => $result ] );
+    }
+
+    /**
+     * Validate, store and email the submission in $_POST / $_FILES.
+     *
+     * @param int    $form_id Form post ID.
+     * @param string $user_ip Submitter IP, used for the rate limit.
+     * @return string|\WP_Error Message for the visitor.
+     */
+    public function process( $form_id, $user_ip ) {
+        if ( ! empty( $_POST['isxf_website_url_trap'] ) ) return 'Success';
 
         $captcha_service = get_option( 'isxf_captcha_service', 'google' );
         $captcha_required = ( get_option( 'isxf_captcha_required', 'yes' ) === 'yes' );
@@ -33,20 +50,20 @@ class SubmissionController extends AbstractAjaxController {
             if ( empty( $secret_key ) && $captcha_required ) {
                 // fail-close: บังคับใช้ CAPTCHA แต่ยังไม่ได้ตั้งค่า → บล็อกการส่ง
                 isxf_log_error( 'Form submission blocked: CAPTCHA required but reCAPTCHA secret key is not configured' );
-                wp_send_json_error( [ 'message' => __( 'The CAPTCHA verification system is not ready. Please contact the site administrator.', 'insightx-form' ) ] );
+                return new \WP_Error( 'isxf_rejected', __( 'The CAPTCHA verification system is not ready. Please contact the site administrator.', 'insightx-form' ) );
             }
             if ( ! empty( $secret_key ) ) {
                 $token = isset( $_POST['g-recaptcha-response'] ) ? sanitize_text_field( $_POST['g-recaptcha-response'] ) : '';
                 if ( empty( $token ) ) {
-                    wp_send_json_error( [ 'message' => __( 'Please verify your identity with reCAPTCHA', 'insightx-form' ) ] );
+                    return new \WP_Error( 'isxf_rejected', __( 'Please verify your identity with reCAPTCHA', 'insightx-form' ) );
                 }
                 $verify = wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', [
-                    'body' => [ 'secret' => $secret_key, 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '' ]
+                    'body' => [ 'secret' => $secret_key, 'response' => $token, 'remoteip' => $user_ip ]
                 ]);
                 $verify_body = json_decode( wp_remote_retrieve_body( $verify ), true );
                 if ( empty( $verify_body['success'] ) || ( isset( $verify_body['score'] ) && $verify_body['score'] < 0.5 ) ) {
                     $this->report_captcha_failure( 'google', $verify, $verify_body );
-                    wp_send_json_error( [ 'message' => __( 'reCAPTCHA verification failed. Please try again.', 'insightx-form' ) ] );
+                    return new \WP_Error( 'isxf_rejected', __( 'reCAPTCHA verification failed. Please try again.', 'insightx-form' ) );
                 }
             }
         } elseif ( $captcha_service === 'cloudflare' ) {
@@ -54,41 +71,55 @@ class SubmissionController extends AbstractAjaxController {
             if ( empty( $secret_key ) && $captcha_required ) {
                 // fail-close: บังคับใช้ CAPTCHA แต่ยังไม่ได้ตั้งค่า → บล็อกการส่ง
                 isxf_log_error( 'Form submission blocked: CAPTCHA required but Turnstile secret key is not configured' );
-                wp_send_json_error( [ 'message' => __( 'The CAPTCHA verification system is not ready. Please contact the site administrator.', 'insightx-form' ) ] );
+                return new \WP_Error( 'isxf_rejected', __( 'The CAPTCHA verification system is not ready. Please contact the site administrator.', 'insightx-form' ) );
             }
             if ( ! empty( $secret_key ) ) {
                 $token = isset( $_POST['cf-turnstile-response'] ) ? sanitize_text_field( $_POST['cf-turnstile-response'] ) : '';
                 if ( empty( $token ) ) {
-                    wp_send_json_error( [ 'message' => __( 'Please verify your identity with Turnstile', 'insightx-form' ) ] );
+                    return new \WP_Error( 'isxf_rejected', __( 'Please verify your identity with Turnstile', 'insightx-form' ) );
                 }
                 $verify = wp_remote_post( 'https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-                    'body' => [ 'secret' => $secret_key, 'response' => $token, 'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '' ]
+                    'body' => [ 'secret' => $secret_key, 'response' => $token, 'remoteip' => $user_ip ]
                 ]);
                 $verify_body = json_decode( wp_remote_retrieve_body( $verify ), true );
                 if ( empty( $verify_body['success'] ) ) {
                     $this->report_captcha_failure( 'cloudflare', $verify, $verify_body );
-                    wp_send_json_error( [ 'message' => __( 'Turnstile verification failed. Please try again.', 'insightx-form' ) ] );
+                    return new \WP_Error( 'isxf_rejected', __( 'Turnstile verification failed. Please try again.', 'insightx-form' ) );
                 }
             }
         }
 
-        $user_ip = $this->get_client_ip();
         $limit_key = 'isxf_limit_' . md5($user_ip);
         if ( get_transient( $limit_key ) ) {
-            wp_send_json_error( [ 'message' => __( 'You are submitting too quickly. Please wait a moment.', 'insightx-form' ) ] );
+            return new \WP_Error( 'isxf_rejected', __( 'You are submitting too quickly. Please wait a moment.', 'insightx-form' ) );
         }
 
-        $form_id = intval( $_POST['isxf_form_id'] ?? 0 );
         $fields = get_post_meta( $form_id, '_isxf_form_fields', true );
         $entry_data = [];
         $customer_email = '';
+        $uploads = [];
 
         if ( empty($fields) || ! is_array($fields) ) {
-            wp_send_json_error( [ 'message' => __( 'Form data not found.', 'insightx-form' ) ] );
+            return new \WP_Error( 'isxf_rejected', __( 'Form data not found.', 'insightx-form' ) );
         }
 
         foreach ( $fields as $field ) {
             if ( $field['type'] === 'heading' ) continue;
+
+            if ( $field['type'] === 'file' ) {
+                $upload = Files::check( $field );
+                if ( is_wp_error( $upload ) ) {
+                    return new \WP_Error( 'isxf_rejected', $upload->get_error_message() );
+                }
+                if ( ! $upload && $field['required'] === 'yes' ) {
+                    /* translators: %s: field label. */
+                    return new \WP_Error( 'isxf_rejected', sprintf( __( 'Please attach a file: %s', 'insightx-form' ), $field['label'] ) );
+                }
+                if ( $upload ) $uploads[] = $upload;
+                $entry_data[$field['label']] = $upload ? $upload['name'] : '';
+                continue;
+            }
+
             $val = $_POST[$field['name']] ?? '';
 
             if ( $field['type'] === 'email' ) {
@@ -104,13 +135,18 @@ class SubmissionController extends AbstractAjaxController {
 
             if ( $field['required'] === 'yes' && empty($clean_val) ) {
                 /* translators: %s: field label. */
-                wp_send_json_error( [ 'message' => sprintf( __( 'Please fill in: %s', 'insightx-form' ), $field['label'] ) ] );
+                return new \WP_Error( 'isxf_rejected', sprintf( __( 'Please fill in: %s', 'insightx-form' ), $field['label'] ) );
             }
 
             $entry_data[$field['label']] = $clean_val;
         }
 
-        do_action( 'isxf_form_after_submission', $entry_data, $form_id, $user_ip );
+        $files = Files::store( $uploads );
+        if ( is_wp_error( $files ) ) {
+            return new \WP_Error( 'isxf_rejected', $files->get_error_message() );
+        }
+
+        do_action( 'isxf_form_after_submission', $entry_data, $form_id, $user_ip, $files );
         set_transient( $limit_key, true, 30 );
 
         add_action( 'wp_mail_failed', [ $this, 'capture_mail_error' ] );
@@ -146,8 +182,10 @@ class SubmissionController extends AbstractAjaxController {
             $error_message = __( 'Customer email not found.', 'insightx-form' );
         }
 
-        if ( get_option( 'isxf_admin_notify_enable' ) === 'yes' ) {
-            $admin_email = get_option( 'isxf_admin_notify_email' );
+        // A recipient set on the form itself is notified even when the site-wide notification is off.
+        $form_email = get_post_meta( $form_id, '_isxf_form_notify_email', true );
+        if ( $form_email || get_option( 'isxf_admin_notify_enable' ) === 'yes' ) {
+            $admin_email = $form_email ? $form_email : get_option( 'isxf_admin_notify_email' );
             if ( empty( $admin_email ) ) {
                 $admin_email = get_option( 'admin_email' );
             }
@@ -163,7 +201,7 @@ class SubmissionController extends AbstractAjaxController {
                 $admin_headers[] = 'Reply-To: ' . $customer_email;
             }
 
-            $admin_sent = wp_mail( $admin_email, $admin_subject, $admin_body, $admin_headers );
+            $admin_sent = wp_mail( $admin_email, $admin_subject, $admin_body, $admin_headers, Files::attachments( $files ) );
         }
 
         $this->unhook_smtp();
@@ -173,14 +211,14 @@ class SubmissionController extends AbstractAjaxController {
             $msg = __( 'Submission successful!', 'insightx-form' );
             /* translators: %s: customer email address. */
             if ( $customer_sent ) $msg = sprintf( __( 'Submission successful! A confirmation email has been sent to %s', 'insightx-form' ), $customer_email );
-            wp_send_json_success( [ 'message' => $msg ] );
+            return $msg;
         } else {
             if ( ! empty( $this->mail_errors ) ) {
                 // Public endpoint: SMTP errors carry the admin address, so they only go to the log.
                 isxf_log_error( 'Email failed for form #' . $form_id . ': ' . implode( '; ', $this->mail_error_details ) );
-                wp_send_json_error( [ 'message' => __( 'Your data has been saved, but the email could not be sent.', 'insightx-form' ) ] );
+                return new \WP_Error( 'isxf_rejected', __( 'Your data has been saved, but the email could not be sent.', 'insightx-form' ) );
             } else {
-                wp_send_json_success( [ 'message' => __( 'Your data has been saved successfully.', 'insightx-form' ) ] );
+                return __( 'Your data has been saved successfully.', 'insightx-form' );
             }
         }
     }

@@ -52,6 +52,7 @@ class Frontend {
         wp_enqueue_script( 'isxf-frontend-script', ISXF_PLUGIN_URL . 'assets/js/isxf-frontend.js', ['flatpickr-js'], \isxf_asset_ver( 'assets/js/isxf-frontend.js' ), true );
 
         wp_localize_script( 'isxf-frontend-script', 'isxf_env', [
+            'max_upload' => Files::MAX_TOTAL_BYTES,
             'ajax_url' => admin_url( 'admin-ajax.php' ),
             'service'  => $service,
             'site_key' => ($service === 'google') ? get_option('isxf_recaptcha_site_key') : get_option('isxf_turnstile_site_key'),
@@ -64,6 +65,7 @@ class Frontend {
                 'submit_form'       => __( 'Submit Form', 'insightx-form' ),
                 'field_required'    => __( 'This field is required', 'insightx-form' ),
                 'email_invalid'     => __( 'Please enter a valid email address', 'insightx-form' ),
+                'files_too_large'   => Files::too_large()->get_error_message(),
                 'form_has_errors'   => __( 'Please correct the highlighted fields and try again', 'insightx-form' ),
                 'toast_success_title' => __( 'Sent successfully', 'insightx-form' ),
                 'toast_error_title'   => __( 'Could not send', 'insightx-form' ),

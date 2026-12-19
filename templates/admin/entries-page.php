@@ -146,6 +146,7 @@
                                     <?php else : ?>
                                         <th><?php esc_html_e( 'Data', 'insightx-form' ); ?></th>
                                     <?php endif; ?>
+                                    <th><?php esc_html_e( 'Files', 'insightx-form' ); ?></th>
                                     <th><?php esc_html_e( 'Status', 'insightx-form' ); ?></th>
                                     <th><?php esc_html_e( 'Note', 'insightx-form' ); ?></th>
                                     <th><?php esc_html_e( 'Actions', 'insightx-form' ); ?></th>
@@ -177,6 +178,12 @@
                                                 </div>
                                             </td>
                                         <?php endif; ?>
+
+                                        <td>
+                                            <?php foreach ( \ISXF\Files::of_entry( $row ) as $file_index => $file ) : ?>
+                                                <a class="ix-file-link" href="<?php echo esc_url( \ISXF\Files::download_url( $row->id, $file_index ) ); ?>" title="<?php echo esc_attr( $file['label'] . ' · ' . size_format( $file['size'] ) ); ?>">📎 <?php echo esc_html( $file['name'] ); ?></a>
+                                            <?php endforeach; ?>
+                                        </td>
 
                                         <td>
                                             <select class="ix-status-select" data-entry-id="<?php echo $row->id; ?>" data-original="<?php echo esc_attr($row_status); ?>">
@@ -211,7 +218,7 @@
                                     </tr>
                                 <?php endforeach; else : ?>
                                     <tr>
-                                        <td colspan="10">
+                                        <td colspan="20">
                                             <div class="ix-empty">
                                                 <div class="ix-empty-icon">📭</div>
                                                 <div class="ix-empty-text"><?php esc_html_e( 'No matching entries found, or no form submissions yet.', 'insightx-form' ); ?></div>

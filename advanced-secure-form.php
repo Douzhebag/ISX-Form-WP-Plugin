@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       InsightX Form
  * Plugin URI:        https://insightx.in.th/
- * Version:           0.16.0
+ * Version:           0.17.0
  * Author:            InsightX
  * Author URI:        https://www.insightx.in.th
  * Text Domain:       insightx-form
@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 define( 'ISXF_PLUGIN_DIR', trailingslashit( plugin_dir_path( __FILE__ ) ) );
 define( 'ISXF_PLUGIN_URL', trailingslashit( plugin_dir_url( __FILE__ ) ) );
-define( 'ISXF_PLUGIN_VERSION', '0.16.0' );
-define( 'ISXF_DB_VERSION', '1.1' );
+define( 'ISXF_PLUGIN_VERSION', '0.17.0' );
+define( 'ISXF_DB_VERSION', '1.2' );
 
 /**
  * Cache-busting `ver` for a bundled asset: the plugin version plus the file's
@@ -58,6 +58,7 @@ function isxf_create_db_table() {
         form_id bigint(20) NOT NULL,
         form_title text NOT NULL,
         entry_data longtext NOT NULL,
+        entry_files longtext NULL,
         user_ip varchar(100) DEFAULT '' NOT NULL,
         entry_status varchar(20) DEFAULT 'new' NOT NULL,
         admin_note text NOT NULL,
@@ -153,6 +154,8 @@ add_action( 'init', 'isxf_load_textdomain' );
 
 function isxf_plugin_uninstall() {
     global $wpdb;
+
+    \ISXF\Files::delete_all();
 
     $table_name = \ISXF\Repository\EntryRepository::table_name();
     $wpdb->query( "DROP TABLE IF EXISTS $table_name" );
@@ -293,5 +296,6 @@ function isxf_bootstrap() {
     new \ISXF\AjaxHandler();
     new \ISXF\Entries();
     new \ISXF\LineNotify();
+    new \ISXF\Files();
 }
 add_action( 'plugins_loaded', 'isxf_bootstrap', 10 );

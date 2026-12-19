@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: InsightX Form 0.11.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ISX-Form-WP-Plugin\n"
+"Project-Id-Version: InsightX Form 0.17.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/insightx-form-src\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-30T06:44:16+00:00\n"
+"POT-Creation-Date: 2026-12-19T18:52:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: insightx-form\n"
@@ -48,7 +48,7 @@ msgid "❌ Connection error"
 msgstr ""
 
 #: src/Admin.php:96
-#: templates/admin/settings-page.php:302
+#: templates/admin/settings-page.php:330
 msgid "📨 Send Test Email"
 msgstr ""
 
@@ -61,207 +61,222 @@ msgid "Checking…"
 msgstr ""
 
 #: src/Admin.php:99
-#: src/Ajax/SettingsController.php:102
-#: templates/admin/settings-page.php:69
+#: src/Ajax/SettingsController.php:104
+#: templates/admin/settings-page.php:94
 msgid "Connected successfully"
 msgstr ""
 
 #: src/Admin.php:100
-#: templates/admin/settings-page.php:70
+#: templates/admin/settings-page.php:95
 msgid "Connection failed"
 msgstr ""
 
-#: src/Admin.php src/Ajax/SettingsController.php
-msgid "SMTP disconnected"
-msgstr ""
-
-#: src/Admin.php
-msgid "Disconnect SMTP? The saved password / API key will be deleted and SMTP will be turned off."
-msgstr ""
-
 #: src/Admin.php:101
-#: templates/admin/settings-page.php:71
+#: templates/admin/settings-page.php:96
 msgid "Not checked yet"
 msgstr ""
 
 #: src/Admin.php:102
-msgid "กำลังบันทึกการตั้งค่า…"
+#: src/Ajax/SettingsController.php:175
+msgid "SMTP disconnected"
 msgstr ""
 
 #: src/Admin.php:103
-#: src/Ajax/SettingsController.php:65
-msgid "บันทึกการตั้งค่าสำเร็จ"
+msgid "Disconnect SMTP? The saved password / API key will be deleted and SMTP will be turned off."
 msgstr ""
 
 #: src/Admin.php:104
-msgid "บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง"
+msgid "กำลังบันทึกการตั้งค่า…"
 msgstr ""
 
 #: src/Admin.php:105
-msgid "⏳ Loading preview..."
+#: src/Ajax/SettingsController.php:67
+msgid "บันทึกการตั้งค่าสำเร็จ"
 msgstr ""
 
 #: src/Admin.php:106
-msgid "❌ Failed to load the preview"
+msgid "บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง"
 msgstr ""
 
 #: src/Admin.php:107
-msgid "The current custom email body is not empty. Overwrite it with the content of this template?"
+msgid "⏳ Loading preview..."
 msgstr ""
 
 #: src/Admin.php:108
-msgid "✅ Template content copied into the custom editor — remember to save the form."
+msgid "❌ Failed to load the preview"
 msgstr ""
 
 #: src/Admin.php:109
-#: templates/admin/builder-meta-box.php:134
-msgid "e.g. Red,Green,Blue"
+msgid "The current custom email body is not empty. Overwrite it with the content of this template?"
 msgstr ""
 
 #: src/Admin.php:110
-msgid "No options used"
+msgid "✅ Template content copied into the custom editor — remember to save the form."
 msgstr ""
 
 #: src/Admin.php:111
-#: templates/admin/builder-meta-box.php:133
-msgid "Type sample text"
+#: templates/admin/builder-meta-box.php:148
+msgid "e.g. Red,Green,Blue"
 msgstr ""
 
 #: src/Admin.php:112
-msgid "No placeholder used"
+msgid "No options used"
 msgstr ""
 
 #: src/Admin.php:113
-#: templates/admin/builder-meta-box.php:114
-msgid "Click and hold to drag to reorder"
+#: templates/admin/builder-meta-box.php:147
+msgid "Type sample text"
 msgstr ""
 
 #: src/Admin.php:114
-#: templates/admin/builder-meta-box.php:137
-msgid "Delete this field"
+msgid "No placeholder used"
 msgstr ""
 
 #: src/Admin.php:115
-#: templates/admin/builder-meta-box.php:119
-msgid "Text (short text)"
+#: templates/admin/builder-meta-box.php:126
+msgid "Click and hold to drag to reorder"
 msgstr ""
 
 #: src/Admin.php:116
-#: templates/admin/builder-meta-box.php:120
-msgid "Textarea (long text)"
+#: templates/admin/builder-meta-box.php:151
+msgid "Delete this field"
 msgstr ""
 
 #: src/Admin.php:117
-#: templates/admin/builder-meta-box.php:123
-msgid "Number"
+#: templates/admin/builder-meta-box.php:131
+msgid "Text (short text)"
 msgstr ""
 
 #: src/Admin.php:118
-#: templates/admin/builder-meta-box.php:124
-msgid "Date (standard calendar)"
+#: templates/admin/builder-meta-box.php:132
+msgid "Textarea (long text)"
 msgstr ""
 
 #: src/Admin.php:119
-#: templates/admin/builder-meta-box.php:125
-msgid "Check-in Date"
+#: templates/admin/builder-meta-box.php:135
+msgid "Number"
 msgstr ""
 
 #: src/Admin.php:120
-#: templates/admin/builder-meta-box.php:126
-msgid "Check-out Date"
+#: templates/admin/builder-meta-box.php:136
+msgid "Date (standard calendar)"
 msgstr ""
 
 #: src/Admin.php:121
-#: templates/admin/builder-meta-box.php:128
-msgid "Radio (choose 1 option)"
+#: templates/admin/builder-meta-box.php:137
+msgid "Check-in Date"
 msgstr ""
 
 #: src/Admin.php:122
-#: templates/admin/builder-meta-box.php:129
-msgid "Checkbox (choose multiple)"
+#: templates/admin/builder-meta-box.php:138
+msgid "Check-out Date"
 msgstr ""
 
 #: src/Admin.php:123
-#: templates/admin/builder-meta-box.php:130
+#: templates/admin/builder-meta-box.php:140
+msgid "Radio (choose 1 option)"
+msgstr ""
+
+#: src/Admin.php:124
+#: templates/admin/builder-meta-box.php:141
+msgid "Checkbox (choose multiple)"
+msgstr ""
+
+#: src/Admin.php:125
+#: templates/admin/builder-meta-box.php:143
+msgid "File upload"
+msgstr ""
+
+#: src/Admin.php:126
+msgid "pdf, jpg, jpeg, png"
+msgstr ""
+
+#: src/Admin.php:127
+#: templates/admin/builder-meta-box.php:142
+msgid "Dropdown + Checkbox (choose multiple)"
+msgstr ""
+
+#: src/Admin.php:128
+#: templates/admin/builder-meta-box.php:144
 msgid "Heading (form heading)"
 msgstr ""
 
-#: src/Admin.php:131
+#: src/Admin.php:136
 msgid "Forms"
 msgstr ""
 
-#: src/Admin.php:134
+#: src/Admin.php:139
 msgid "Form"
 msgstr ""
 
-#: src/Admin.php:135
+#: src/Admin.php:140
 msgid "Create New Form"
 msgstr ""
 
-#: src/Admin.php:136
+#: src/Admin.php:141
 msgid "Edit Form"
 msgstr ""
 
-#: src/Admin.php:137
+#: src/Admin.php:142
 msgid "All Forms"
 msgstr ""
 
-#: src/Admin.php:149
+#: src/Admin.php:154
 msgid "Shortcode (copy and paste)"
 msgstr ""
 
-#: src/Admin.php:160
+#: src/Admin.php:165
 msgid "Settings"
 msgstr ""
 
-#: src/Admin.php:160
+#: src/Admin.php:165
 msgid "⚙️ Settings"
 msgstr ""
 
-#: src/Admin.php:161
+#: src/Admin.php:166
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin.php:161
+#: src/Admin.php:166
 msgid "📖 Documentation"
 msgstr ""
 
-#: src/Admin.php:216
+#: src/Admin.php:224
 #: src/Entries.php:100
 msgid "An error occurred"
 msgstr ""
 
 #. translators: %s: URL of the plugin settings page.
-#: src/Admin.php:302
+#: src/Admin.php:316
 #, php-format
 msgid "CAPTCHA is not configured yet — form submissions may be blocked or have no bot protection. <a href=\"%s\">Go to the settings page</a>"
 msgstr ""
 
 #. translators: %s: URL of the plugin changelog.
-#: src/Admin.php:341
+#: src/Admin.php:355
 #, php-format
 msgid "This site still relies on legacy compatibility layers (the [advanced_form] shortcode alias, the acf→isxf auto-migration, and the legacy ENC: encryption format). These will be removed in v1.0 — upgrading to v1.0 requires passing through v0.8.x first. <a href=\"%s\">See the changelog</a>"
 msgstr ""
 
-#: src/Admin.php:343
+#: src/Admin.php:357
 msgid "Dismiss"
 msgstr ""
 
-#: src/Admin.php:361
+#: src/Admin.php:375
 msgid "📝 Form Builder"
 msgstr ""
 
-#: src/Admin.php:380
+#: src/Admin.php:396
 msgid "Your Name"
 msgstr ""
 
-#: src/Admin.php:383
-#: src/Ajax/EmailToolsController.php:218
-#: src/Ajax/SubmissionController.php:134
+#: src/Admin.php:399
+#: src/Ajax/EmailToolsController.php:219
+#: src/Ajax/SubmissionController.php:157
 msgid "Thank you for contacting us - {site_name}"
 msgstr ""
 
-#: src/Admin.php:384
+#: src/Admin.php:400
 msgid ""
 "Hello,\n"
 "\n"
@@ -273,12 +288,16 @@ msgid ""
 "{site_name}"
 msgstr ""
 
-#: src/Admin.php:413
+#: src/Admin.php:431
 msgid "❌ Failed to encrypt the SMTP password — the new value was not saved (the previous value is kept). Please check your server's OpenSSL."
 msgstr ""
 
-#: src/Admin.php:431
+#: src/Admin.php:449
 msgid "❌ Failed to encrypt the Client Secret — the new value was not saved (the previous value is kept). Please check your server's OpenSSL."
+msgstr ""
+
+#: src/Admin.php:467
+msgid "❌ Failed to encrypt the LINE Channel Access Token — the new value was not saved (the previous value is kept). Please check your server's OpenSSL."
 msgstr ""
 
 #: src/Ajax/AbstractAjaxController.php:267
@@ -328,64 +347,65 @@ msgstr ""
 
 #. translators: %s: destination email address.
 #: src/Ajax/EmailToolsController.php:69
-#: src/Ajax/SettingsController.php:194
+#: src/Ajax/SettingsController.php:217
 #, php-format
 msgid "Test email sent to %s successfully!"
 msgstr ""
 
 #: src/Ajax/EmailToolsController.php:71
-#: src/Ajax/SettingsController.php:196
+#: src/Ajax/SettingsController.php:219
 msgid "Unknown reason"
 msgstr ""
 
 #. translators: %s: error details.
 #: src/Ajax/EmailToolsController.php:73
-#: src/Ajax/SettingsController.php:198
+#: src/Ajax/SettingsController.php:221
 #, php-format
 msgid "Sending failed: %s"
 msgstr ""
 
 #: src/Ajax/EmailToolsController.php:83
-#: src/Ajax/SettingsController.php:158
+#: src/Ajax/SettingsController.php:181
 msgid "You do not have permission to perform this action"
 msgstr ""
 
-#: src/Ajax/EmailToolsController.php:181
+#: src/Ajax/EmailToolsController.php:182
 msgid "This is a sample message so you can preview the email content."
 msgstr ""
 
-#: src/Ajax/EmailToolsController.php:183
+#: src/Ajax/EmailToolsController.php:184
 msgid "Somchai Jaidee"
 msgstr ""
 
-#: src/Ajax/EmailToolsController.php:195
+#: src/Ajax/EmailToolsController.php:196
 msgid "Option 1"
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Ajax/EmailToolsController.php:224
-#: src/Ajax/SubmissionController.php:129
+#: src/Ajax/EmailToolsController.php:225
+#: src/Ajax/SubmissionController.php:152
 #, php-format
 msgid "We have received your message - %s"
 msgstr ""
 
-#: src/Ajax/EmailToolsController.php:227
+#: src/Ajax/EmailToolsController.php:228
 msgid "We have received your message - {site_name}"
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Ajax/EmailToolsController.php:231
-#: src/Ajax/SubmissionController.php:139
+#: src/Ajax/EmailToolsController.php:232
+#: src/Ajax/SubmissionController.php:162
 #, php-format
 msgid "Room booking confirmation - %s"
 msgstr ""
 
-#: src/Ajax/EmailToolsController.php:233
+#: src/Ajax/EmailToolsController.php:234
 msgid "Room booking confirmation - {site_name}"
 msgstr ""
 
 #: src/Ajax/EntriesController.php:34
 #: src/Ajax/EntriesController.php:60
+#: src/Files.php:200
 msgid "Permission denied"
 msgstr ""
 
@@ -430,130 +450,138 @@ msgstr ""
 msgid "Note saved"
 msgstr ""
 
-#: src/Ajax/SettingsController.php:32
-#: src/Ajax/SettingsController.php:72
+#: src/Ajax/SettingsController.php:33
+#: src/Ajax/SettingsController.php:74
+#: src/Ajax/SettingsController.php:170
 #: src/OAuth.php:109
 #: src/OAuth.php:150
 #: src/OAuth.php:220
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: src/Ajax/SettingsController.php:62
+#: src/Ajax/SettingsController.php:64
 msgid "No settings were received."
 msgstr ""
 
-#: src/Ajax/SettingsController.php:75
+#: src/Ajax/SettingsController.php:77
 msgid "SMTP is disabled. Enable it and save the settings first."
 msgstr ""
 
-#: src/Ajax/SettingsController.php:78
+#: src/Ajax/SettingsController.php:80
 msgid "Google is not connected. Connect the account and save the settings first."
 msgstr ""
 
-#: src/Ajax/SettingsController.php:81
+#: src/Ajax/SettingsController.php:83
 msgid "SMTP password or API key is missing. Enter it and save the settings first."
 msgstr ""
 
-#: src/Ajax/SettingsController.php:97
+#: src/Ajax/SettingsController.php:99
 msgid "SMTP host or port is missing."
 msgstr ""
 
-#: src/Ajax/SettingsController.php:100
+#: src/Ajax/SettingsController.php:102
 msgid "Could not connect to the SMTP server."
 msgstr ""
 
 #. translators: %s: SMTP connection error details returned by the mail server.
-#: src/Ajax/SettingsController.php:111
+#: src/Ajax/SettingsController.php:113
 #, php-format
 msgid "Connection failed: %s"
 msgstr ""
 
-#: src/Ajax/SettingsController.php:163
+#: src/Ajax/SettingsController.php:186
 msgid "Please enter a valid destination email address"
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Ajax/SettingsController.php:173
+#: src/Ajax/SettingsController.php:196
 #, php-format
 msgid "🧪 SMTP Test - %s"
 msgstr ""
 
-#: src/Ajax/SettingsController.php:178
+#: src/Ajax/SettingsController.php:201
 msgid "SMTP is working!"
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Ajax/SettingsController.php:180
+#: src/Ajax/SettingsController.php:203
 #, php-format
 msgid "This email was sent from <strong>%s</strong><br>to test the SMTP settings"
 msgstr ""
 
 #. translators: %s: date and time the test email was sent.
-#: src/Ajax/SettingsController.php:183
+#: src/Ajax/SettingsController.php:206
 #, php-format
 msgid "Sent at: %s"
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:36
-#: src/Ajax/SubmissionController.php:57
+#: src/Ajax/SubmissionController.php:38
+#: src/Ajax/SubmissionController.php:59
 msgid "The CAPTCHA verification system is not ready. Please contact the site administrator."
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:41
+#: src/Ajax/SubmissionController.php:43
 msgid "Please verify your identity with reCAPTCHA"
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:49
+#: src/Ajax/SubmissionController.php:51
 msgid "reCAPTCHA verification failed. Please try again."
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:62
+#: src/Ajax/SubmissionController.php:64
 msgid "Please verify your identity with Turnstile"
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:70
+#: src/Ajax/SubmissionController.php:72
 msgid "Turnstile verification failed. Please try again."
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:78
+#: src/Ajax/SubmissionController.php:80
 msgid "You are submitting too quickly. Please wait a moment."
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:87
+#: src/Ajax/SubmissionController.php:90
+#: src/Rest.php:38
 msgid "Form data not found."
 msgstr ""
 
 #. translators: %s: field label.
-#: src/Ajax/SubmissionController.php:107
+#: src/Ajax/SubmissionController.php:103
+#, php-format
+msgid "Please attach a file: %s"
+msgstr ""
+
+#. translators: %s: field label.
+#: src/Ajax/SubmissionController.php:125
 #, php-format
 msgid "Please fill in: %s"
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:146
+#: src/Ajax/SubmissionController.php:169
 msgid "Customer email not found."
 msgstr ""
 
 #. translators: 1: form title, 2: site name.
-#: src/Ajax/SubmissionController.php:157
+#: src/Ajax/SubmissionController.php:182
 #, php-format
 msgid "[Submission] %1$s - from %2$s"
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:173
+#: src/Ajax/SubmissionController.php:198
 msgid "Submission successful!"
 msgstr ""
 
 #. translators: %s: customer email address.
-#: src/Ajax/SubmissionController.php:175
+#: src/Ajax/SubmissionController.php:200
 #, php-format
 msgid "Submission successful! A confirmation email has been sent to %s"
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:181
+#: src/Ajax/SubmissionController.php:206
 msgid "Your data has been saved, but the email could not be sent."
 msgstr ""
 
-#: src/Ajax/SubmissionController.php:183
+#: src/Ajax/SubmissionController.php:208
 msgid "Your data has been saved successfully."
 msgstr ""
 
@@ -580,12 +608,12 @@ msgid "⏳ Saving..."
 msgstr ""
 
 #: src/Entries.php:102
-#: templates/admin/entries-page.php:194
+#: templates/admin/entries-page.php:201
 msgid "+ Add note"
 msgstr ""
 
 #: src/Entries.php:103
-#: templates/admin/entries-page.php:201
+#: templates/admin/entries-page.php:208
 msgid "💾 Save"
 msgstr ""
 
@@ -636,14 +664,14 @@ msgid "Date"
 msgstr ""
 
 #: src/Entries.php:272
-#: templates/admin/docs-page.php:216
+#: templates/admin/docs-page.php:217
 msgctxt "table column header"
 msgid "Form"
 msgstr ""
 
 #: src/Entries.php:272
-#: templates/admin/docs-page.php:224
-#: templates/admin/entries-page.php:149
+#: templates/admin/docs-page.php:225
+#: templates/admin/entries-page.php:150
 msgid "Status"
 msgstr ""
 
@@ -663,57 +691,91 @@ msgstr ""
 msgid "Status updated successfully!"
 msgstr ""
 
-#: src/Frontend.php:45
+#. translators: %s: field label.
+#: src/Files.php:76
+#: src/Files.php:133
+#, php-format
+msgid "Could not upload the file: %s"
+msgstr ""
+
+#. translators: 1: field label, 2: list of accepted file types.
+#: src/Files.php:85
+#, php-format
+msgid "%1$s: only %2$s files are accepted"
+msgstr ""
+
+#. translators: %s: size such as "10 MB".
+#: src/Files.php:108
+#, php-format
+msgid "Attached files must not exceed %s in total"
+msgstr ""
+
+#: src/Files.php:207
+msgid "File not found"
+msgstr ""
+
+#: src/Frontend.php:60
 msgid "Checking security..."
 msgstr ""
 
-#: src/Frontend.php:46
+#: src/Frontend.php:61
 msgid "Security check failed (reCAPTCHA)"
 msgstr ""
 
-#: src/Frontend.php:47
+#: src/Frontend.php:62
 msgid "Please wait, verifying your security..."
 msgstr ""
 
-#: src/Frontend.php:48
+#: src/Frontend.php:63
 msgid "Processing..."
 msgstr ""
 
-#: src/Frontend.php:49
+#: src/Frontend.php:64
 msgid "Connection error"
 msgstr ""
 
-#: src/Frontend.php:50
-#: templates/frontend/form.php:97
+#: src/Frontend.php:65
+#: src/Frontend.php:141
+#: templates/admin/builder-meta-box.php:28
 msgid "Submit Form"
 msgstr ""
 
-#: src/Frontend.php:51
+#: src/Frontend.php:66
 msgid "This field is required"
 msgstr ""
 
-#: src/Frontend.php:52
+#: src/Frontend.php:67
 msgid "Please enter a valid email address"
 msgstr ""
 
-#: src/Frontend.php:53
+#: src/Frontend.php:69
 msgid "Please correct the highlighted fields and try again"
 msgstr ""
 
-#: src/Frontend.php:54
+#: src/Frontend.php:70
 msgid "Sent successfully"
 msgstr ""
 
-#: src/Frontend.php:55
+#: src/Frontend.php:71
 msgid "Could not send"
 msgstr ""
 
-#: src/Frontend.php:56
+#: src/Frontend.php:72
 msgid "Close"
 msgstr ""
 
-#: src/Frontend.php:68
+#: src/Frontend.php:83
 msgid "No fields found in this form"
+msgstr ""
+
+#: src/LineNotify.php:118
+msgid "🔔 New submission"
+msgstr ""
+
+#. translators: %s: form title.
+#: src/LineNotify.php:140
+#, php-format
+msgid "📩 New submission: %s"
 msgstr ""
 
 #: src/OAuth.php:114
@@ -832,157 +894,165 @@ msgstr ""
 msgid "🕐 Recent entries"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:22
+#: templates/admin/builder-meta-box.php:24
 msgid "🎨 Submit Button Style"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:25
-msgid "Background"
-msgstr ""
-
-#: templates/admin/builder-meta-box.php:29
-msgid "Text"
-msgstr ""
-
-#: templates/admin/builder-meta-box.php:33
-msgid "Hover"
-msgstr ""
-
-#: templates/admin/builder-meta-box.php:37
-msgid "Radius (px)"
-msgstr ""
-
-#: templates/admin/builder-meta-box.php:26
+#: templates/admin/builder-meta-box.php:27
 msgid "Button text"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:41
-msgid "Font size (px)"
+#: templates/admin/builder-meta-box.php:31
+msgid "Background"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:45
-msgid "Leave any field empty to use the default. Applies to this form only."
+#: templates/admin/builder-meta-box.php:35
+msgid "Text"
+msgstr ""
+
+#: templates/admin/builder-meta-box.php:39
+msgid "Hover"
+msgstr ""
+
+#: templates/admin/builder-meta-box.php:43
+msgid "Radius (px)"
 msgstr ""
 
 #: templates/admin/builder-meta-box.php:47
+msgid "Font size (px)"
+msgstr ""
+
+#: templates/admin/builder-meta-box.php:51
+msgid "Leave any field empty to use the default. Applies to this form only."
+msgstr ""
+
+#: templates/admin/builder-meta-box.php:53
 msgid "⚙️ Advanced CSS (for the submit button)"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:48
+#: templates/admin/builder-meta-box.php:54
 msgid "e.g. box-shadow: 0 4px 12px rgba(0,0,0,.25); letter-spacing: 1px;"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:49
+#: templates/admin/builder-meta-box.php:55
 msgid "CSS declarations only (no selector needed) — they are applied to this form’s submit button, scoped and sanitized automatically."
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:54
+#: templates/admin/builder-meta-box.php:60
+msgid "🔔 Send submissions of this form to:"
+msgstr ""
+
+#: templates/admin/builder-meta-box.php:62
+msgid "Uploaded files are attached to this email. Leave empty to use the site-wide notification setting."
+msgstr ""
+
+#: templates/admin/builder-meta-box.php:66
 msgid "✉️ Customer Reply Email Template:"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:56
+#: templates/admin/builder-meta-box.php:68
 msgid "🏨 Booking Confirmation"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:57
+#: templates/admin/builder-meta-box.php:69
 msgid "📩 General Inquiry"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:58
+#: templates/admin/builder-meta-box.php:70
 msgid "✏️ Custom Template"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:60
+#: templates/admin/builder-meta-box.php:72
 msgid "Select the email content format to send back to the customer when this form is submitted"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:63
+#: templates/admin/builder-meta-box.php:75
 msgid "👁️ Preview"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:64
+#: templates/admin/builder-meta-box.php:76
 msgid "✏️ Edit from this template"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:65
+#: templates/admin/builder-meta-box.php:77
 msgid "🧪 Send a test email to me"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:71
+#: templates/admin/builder-meta-box.php:83
 msgid "📌 Email Subject:"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:72
+#: templates/admin/builder-meta-box.php:84
 msgid "e.g. Thank you for contacting us - {site_name}"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:76
+#: templates/admin/builder-meta-box.php:88
 msgid "📝 Email Body:"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:77
+#: templates/admin/builder-meta-box.php:89
 msgid "Type email content, HTML supported..."
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:78
+#: templates/admin/builder-meta-box.php:90
 msgid "Supports both plain text and HTML — the system will automatically wrap it in a beautiful layout"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:82
+#: templates/admin/builder-meta-box.php:94
 msgid "🏷️ Available Merge Tags (click to insert):"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:91
+#: templates/admin/builder-meta-box.php:103
 msgid "Click a tag to insert it into the email body field"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:91
+#: templates/admin/builder-meta-box.php:103
 msgid "table of all data"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:91
+#: templates/admin/builder-meta-box.php:103
 msgid "name"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:91
+#: templates/admin/builder-meta-box.php:103
 msgid "value of that field"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:100
+#: templates/admin/builder-meta-box.php:112
 msgid "Move"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:101
+#: templates/admin/builder-meta-box.php:113
 msgid "Label (text)"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:104
+#: templates/admin/builder-meta-box.php:116
 msgid "Placeholder (text only)"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:105
+#: templates/admin/builder-meta-box.php:117
 msgid "Options (separated by commas \",\")"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:107
+#: templates/admin/builder-meta-box.php:119
 msgid "Required?"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:108
-#: templates/admin/entries-page.php:151
+#: templates/admin/builder-meta-box.php:120
+#: templates/admin/entries-page.php:152
 msgid "Actions"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:142
+#: templates/admin/builder-meta-box.php:156
 msgid "+ Add New Field"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:149
-#: templates/admin/builder-meta-box.php:153
+#: templates/admin/builder-meta-box.php:163
+#: templates/admin/builder-meta-box.php:167
 msgid "Email Preview"
 msgstr ""
 
-#: templates/admin/builder-meta-box.php:151
+#: templates/admin/builder-meta-box.php:165
 msgid "Close preview"
 msgstr ""
 
@@ -1035,7 +1105,7 @@ msgid "Type"
 msgstr ""
 
 #: templates/admin/docs-page.php:54
-#: templates/admin/docs-page.php:215
+#: templates/admin/docs-page.php:216
 msgid "Description"
 msgstr ""
 
@@ -1068,547 +1138,551 @@ msgid "Options — enter them separated by commas, e.g."
 msgstr ""
 
 #: templates/admin/docs-page.php:62
+msgid "Dropdown that opens a checkbox list (choose multiple). Options are comma-separated like Select; Placeholder sets the closed-state text"
+msgstr ""
+
+#: templates/admin/docs-page.php:63
 msgid "Group heading (not submitted)"
 msgstr ""
 
-#: templates/admin/docs-page.php:64
+#: templates/admin/docs-page.php:65
 msgid "💡 Drag the ☰ icon to reorder fields. Set Width to 50% to place two fields side by side"
 msgstr ""
 
-#: templates/admin/docs-page.php:66
+#: templates/admin/docs-page.php:67
 msgid "Submit Button Style"
 msgstr ""
 
-#: templates/admin/docs-page.php:67
+#: templates/admin/docs-page.php:68
 msgid "In the 🎨 panel, pick the background, text and hover colours, the corner radius and the font size. Leave a field empty to use the default. Advanced CSS applies to this form's button only."
 msgstr ""
 
-#: templates/admin/docs-page.php:69
+#: templates/admin/docs-page.php:70
 msgid "Auto-reply Email Tools"
 msgstr ""
 
-#: templates/admin/docs-page.php:71
+#: templates/admin/docs-page.php:72
 msgid "<strong>👁️ Preview</strong> — see the email with sample data, even before you save the form"
 msgstr ""
 
-#: templates/admin/docs-page.php:72
+#: templates/admin/docs-page.php:73
 msgid "<strong>✏️ Edit from this template</strong> — copy the Booking / Inquiry template into the custom editor to adjust it"
 msgstr ""
 
-#: templates/admin/docs-page.php:73
+#: templates/admin/docs-page.php:74
 msgid "<strong>🧪 Send a test email to me</strong> — send the sample email to your own address through your SMTP settings"
 msgstr ""
 
-#: templates/admin/docs-page.php:79
+#: templates/admin/docs-page.php:80
 msgid "🖥️ Displaying a Form on Your Site"
 msgstr ""
 
-#: templates/admin/docs-page.php:81
+#: templates/admin/docs-page.php:82
 msgid "Go to <strong>InsightX Form → All Forms</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:82
+#: templates/admin/docs-page.php:83
 msgid "Copy the shortcode, e.g. <code>[isxf_form id=\"123\"]</code>"
 msgstr ""
 
-#: templates/admin/docs-page.php:83
+#: templates/admin/docs-page.php:84
 msgid "Paste it into the page or post where you want it to appear"
 msgstr ""
 
-#: templates/admin/docs-page.php:84
+#: templates/admin/docs-page.php:85
 msgid "💡 The same shortcode can be placed on multiple pages"
 msgstr ""
 
-#: templates/admin/docs-page.php:89
+#: templates/admin/docs-page.php:90
 msgid "📧 SMTP Settings & Email Testing"
 msgstr ""
 
-#: templates/admin/docs-page.php:91
+#: templates/admin/docs-page.php:92
 msgid "Go to <strong>InsightX Form → ⚙️ System Settings</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:92
+#: templates/admin/docs-page.php:93
 msgid "Check <strong>Enable SMTP</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:93
+#: templates/admin/docs-page.php:94
 msgid "Under <strong>Authentication Method</strong>, click the card for your email service: <strong>Google</strong>, <strong>Resend</strong>, <strong>Cloudflare</strong> or <strong>Custom</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:94
+#: templates/admin/docs-page.php:95
 msgid "Fill in the remaining fields — see \"How to Connect Each Email Provider\" below for the exact values"
 msgstr ""
 
-#: templates/admin/docs-page.php:95
+#: templates/admin/docs-page.php:96
 msgid "Click <strong>Save</strong>, then scroll down and click <strong>\"📨 Send Test Email\"</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:97
+#: templates/admin/docs-page.php:98
 msgid "🔐 SMTP Security"
 msgstr ""
 
-#: templates/admin/docs-page.php:99
+#: templates/admin/docs-page.php:100
 msgid "🔒 <strong>Password is encrypted with AES-256-CBC</strong> automatically before saving — leave it blank if you do not want to change it"
 msgstr ""
 
-#: templates/admin/docs-page.php:100
+#: templates/admin/docs-page.php:101
 msgid "🔒 <strong>SSL Verification</strong> is enabled by default — only check the \"Disable SSL\" checkbox for development"
 msgstr ""
 
-#: templates/admin/docs-page.php:103
+#: templates/admin/docs-page.php:104
 msgid "Admin Notifications"
 msgstr ""
 
-#: templates/admin/docs-page.php:104
+#: templates/admin/docs-page.php:105
 msgid "Check \"Enable admin notification email\" and specify the recipient email — the admin will receive a notification email immediately every time someone submits the form"
 msgstr ""
 
-#: templates/admin/docs-page.php:109
+#: templates/admin/docs-page.php:110
 msgid "🔌 How to Connect Each Email Provider"
 msgstr ""
 
-#: templates/admin/docs-page.php:111
+#: templates/admin/docs-page.php:112
 msgid "Pick the card that matches your email service on the settings page. Each provider needs different values:"
 msgstr ""
 
-#: templates/admin/docs-page.php:113
+#: templates/admin/docs-page.php:114
 msgid "🟦 Google (Gmail / Workspace)"
 msgstr ""
 
-#: templates/admin/docs-page.php:114
+#: templates/admin/docs-page.php:115
 msgid "Connects with OAuth2, so no email password is stored on the site. Best for Google Workspace accounts."
 msgstr ""
 
-#: templates/admin/docs-page.php:115
+#: templates/admin/docs-page.php:116
 msgid "💡 The settings page has a <strong>Redirect URI</strong> field — copy it into the steps below. It must match 100%"
 msgstr ""
 
-#: templates/admin/docs-page.php:116
+#: templates/admin/docs-page.php:117
 msgid "Go to <a href=\"https://console.cloud.google.com/apis/credentials\" target=\"_blank\">Google Cloud Console → Credentials</a> and create a project (if you do not have one yet)"
 msgstr ""
 
-#: templates/admin/docs-page.php:117
+#: templates/admin/docs-page.php:118
 msgid "Configure the <strong>OAuth consent screen</strong> and add the scope <code>https://mail.google.com/</code>"
 msgstr ""
 
-#: templates/admin/docs-page.php:118
+#: templates/admin/docs-page.php:119
 msgid "Create an <strong>OAuth client ID</strong> of type <em>Web application</em>, then enter the <strong>Redirect URI</strong> from the settings page"
 msgstr ""
 
-#: templates/admin/docs-page.php:119
+#: templates/admin/docs-page.php:120
 msgid "Copy the <strong>Client ID</strong> and <strong>Client Secret</strong> into the settings page → click <strong>Save</strong> → click <strong>Connect Account</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:120
+#: templates/admin/docs-page.php:121
 msgid "🔒 The Client Secret and Refresh Token are encrypted with AES-256-CBC before being stored in the database"
 msgstr ""
 
-#: templates/admin/docs-page.php:122
+#: templates/admin/docs-page.php:123
 msgid "⬛ Resend"
 msgstr ""
 
-#: templates/admin/docs-page.php:123
+#: templates/admin/docs-page.php:124
 msgid "Sign up at <a href=\"https://resend.com\" target=\"_blank\">resend.com</a>, add your domain under <strong>Domains</strong> and add the DNS records it shows until the domain is <strong>Verified</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:124
+#: templates/admin/docs-page.php:125
 msgid "Create an API key at <a href=\"https://resend.com/api-keys\" target=\"_blank\">resend.com/api-keys</a> (Sending access is enough)"
 msgstr ""
 
-#: templates/admin/docs-page.php:125
+#: templates/admin/docs-page.php:126
 msgid "Click the <strong>Resend</strong> card — Host, Port and Username are filled in for you — then paste the API key into <strong>Password</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:127
-#: templates/admin/docs-page.php:140
-#: templates/admin/docs-page.php:152
+#: templates/admin/docs-page.php:128
+#: templates/admin/docs-page.php:141
+#: templates/admin/docs-page.php:153
 msgid "Field"
 msgstr ""
 
-#: templates/admin/docs-page.php:127
-#: templates/admin/docs-page.php:140
-#: templates/admin/docs-page.php:152
+#: templates/admin/docs-page.php:128
+#: templates/admin/docs-page.php:141
+#: templates/admin/docs-page.php:153
 msgid "Value"
 msgstr ""
 
-#: templates/admin/docs-page.php:131
+#: templates/admin/docs-page.php:132
 msgid "API key from <a href=\"https://resend.com/api-keys\" target=\"_blank\">resend.com/api-keys</a>"
 msgstr ""
 
-#: templates/admin/docs-page.php:133
+#: templates/admin/docs-page.php:134
 msgid "⚠️ The From Email domain must be verified in Resend (Domains) before emails can be sent"
 msgstr ""
 
-#: templates/admin/docs-page.php:135
+#: templates/admin/docs-page.php:136
 msgid "🟧 Cloudflare"
 msgstr ""
 
-#: templates/admin/docs-page.php:136
+#: templates/admin/docs-page.php:137
 msgid "In the <a href=\"https://dash.cloudflare.com\" target=\"_blank\">Cloudflare Dashboard</a>, go to <strong>Email Service → Email Sending</strong> and onboard your domain"
 msgstr ""
 
-#: templates/admin/docs-page.php:137
+#: templates/admin/docs-page.php:138
 msgid "Create an API token (<strong>My Profile → API Tokens</strong>) with the <code>Email Sending: Edit</code> permission"
 msgstr ""
 
-#: templates/admin/docs-page.php:138
+#: templates/admin/docs-page.php:139
 msgid "Click the <strong>Cloudflare</strong> card — Host, Port and Username are filled in for you — then paste the API token into <strong>Password</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:144
+#: templates/admin/docs-page.php:145
 msgid "API token with the <code>Email Sending: Edit</code> permission"
 msgstr ""
 
-#: templates/admin/docs-page.php:146
+#: templates/admin/docs-page.php:147
 msgid "⚠️ Cloudflare only accepts port 465 (SSL). The From Email domain must be onboarded in Email Sending, and each email can go to at most 50 recipients"
 msgstr ""
 
-#: templates/admin/docs-page.php:148
+#: templates/admin/docs-page.php:149
 msgid "⚙️ Custom (any SMTP server)"
 msgstr ""
 
-#: templates/admin/docs-page.php:149
+#: templates/admin/docs-page.php:150
 msgid "For any other service (Gmail with an App Password, Microsoft 365, your hosting mail server, etc.), click <strong>Custom</strong> and enter the Host, Port, Username and Password from that provider. Port 465 uses SSL; other ports use TLS automatically."
 msgstr ""
 
-#: templates/admin/docs-page.php:150
+#: templates/admin/docs-page.php:151
 msgid "Example Values for Gmail"
 msgstr ""
 
-#: templates/admin/docs-page.php:155
+#: templates/admin/docs-page.php:156
 msgid "Your Gmail address"
 msgstr ""
 
-#: templates/admin/docs-page.php:156
+#: templates/admin/docs-page.php:157
 msgid "16-character App Password"
 msgstr ""
 
-#: templates/admin/docs-page.php:158
+#: templates/admin/docs-page.php:159
 msgid "⚠️ You must enable 2-Step Verification in your Google Account and create an App Password before it will work"
 msgstr ""
 
-#: templates/admin/docs-page.php:163
+#: templates/admin/docs-page.php:164
 msgid "🛡️ Captcha Settings"
 msgstr ""
 
-#: templates/admin/docs-page.php:165
+#: templates/admin/docs-page.php:166
 msgid "Two services are supported:"
 msgstr ""
 
-#: templates/admin/docs-page.php:167
+#: templates/admin/docs-page.php:168
 msgid "Service"
 msgstr ""
 
-#: templates/admin/docs-page.php:167
+#: templates/admin/docs-page.php:168
 msgid "How to Get a Key"
 msgstr ""
 
-#: templates/admin/docs-page.php:168
+#: templates/admin/docs-page.php:169
 msgid "Create one at <a href=\"https://www.google.com/recaptcha/admin\" target=\"_blank\">Google reCAPTCHA Admin</a>"
 msgstr ""
 
-#: templates/admin/docs-page.php:169
+#: templates/admin/docs-page.php:170
 msgid "Create one at <a href=\"https://dash.cloudflare.com/?to=/:account/turnstile\" target=\"_blank\">Cloudflare Dashboard</a>"
 msgstr ""
 
-#: templates/admin/docs-page.php:171
+#: templates/admin/docs-page.php:172
 msgid "Select a service from the dropdown → enter the Site Key + Secret Key → save"
 msgstr ""
 
-#: templates/admin/docs-page.php:172
+#: templates/admin/docs-page.php:173
 msgid "💡 The system automatically verifies the token on both the frontend and the server side"
 msgstr ""
 
-#: templates/admin/docs-page.php:173
+#: templates/admin/docs-page.php:174
 msgid "⚠️ Keep <strong>\"Block form submissions when CAPTCHA is not configured\"</strong> enabled — if the Secret Key is missing, submissions are rejected instead of letting bots through"
 msgstr ""
 
-#: templates/admin/docs-page.php:178
+#: templates/admin/docs-page.php:179
 msgid "🌐 Trusted Proxies (Cloudflare / CDN)"
 msgstr ""
 
-#: templates/admin/docs-page.php:180
+#: templates/admin/docs-page.php:181
 msgid "If your site sits behind Cloudflare, a CDN or a reverse proxy, every visitor appears to come from the proxy's IP, so the per-IP rate limit would block everyone at once."
 msgstr ""
 
-#: templates/admin/docs-page.php:181
+#: templates/admin/docs-page.php:182
 msgid "Enter the proxy IP ranges (one CIDR per line) under <strong>Trusted Proxies</strong> on the settings page. The real visitor IP is then read from the <code>CF-Connecting-IP</code> / <code>X-Forwarded-For</code> header, but only for requests that come from those ranges."
 msgstr ""
 
-#: templates/admin/docs-page.php:182
+#: templates/admin/docs-page.php:183
 msgid "💡 Cloudflare lists its IP ranges at <a href=\"https://www.cloudflare.com/ips/\" target=\"_blank\">cloudflare.com/ips</a>. Leave the box empty if the site is not behind a proxy"
 msgstr ""
 
-#: templates/admin/docs-page.php:187
+#: templates/admin/docs-page.php:188
 msgid "✉️ Custom Email Template"
 msgstr ""
 
-#: templates/admin/docs-page.php:189
+#: templates/admin/docs-page.php:190
 msgid "Write your own subject and body for the customer auto-reply email in the form editor"
 msgstr ""
 
-#: templates/admin/docs-page.php:191
+#: templates/admin/docs-page.php:192
 msgid "How to Use"
 msgstr ""
 
-#: templates/admin/docs-page.php:192
+#: templates/admin/docs-page.php:193
 msgid "Edit a form → choose <strong>\"✏️ Custom (Custom Template)\"</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:193
+#: templates/admin/docs-page.php:194
 msgid "Fill in the <strong>email subject</strong> and <strong>body</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:194
+#: templates/admin/docs-page.php:195
 msgid "Use <strong>Merge Tags</strong> to insert data automatically (click a tag to insert it)"
 msgstr ""
 
-#: templates/admin/docs-page.php:196
+#: templates/admin/docs-page.php:197
 msgid "Supported Merge Tags"
 msgstr ""
 
-#: templates/admin/docs-page.php:198
+#: templates/admin/docs-page.php:199
 msgid "Output"
 msgstr ""
 
-#: templates/admin/docs-page.php:199
+#: templates/admin/docs-page.php:200
 msgid "Site name"
 msgstr ""
 
-#: templates/admin/docs-page.php:200
+#: templates/admin/docs-page.php:201
 msgid "Form title"
 msgstr ""
 
-#: templates/admin/docs-page.php:201
+#: templates/admin/docs-page.php:202
 msgid "HTML table of all submitted data"
 msgstr ""
 
-#: templates/admin/docs-page.php:202
+#: templates/admin/docs-page.php:203
 msgid "Value of the specified field, e.g."
 msgstr ""
 
-#: templates/admin/docs-page.php:204
+#: templates/admin/docs-page.php:205
 msgid "💡 The system automatically wraps your content in a nice layout (header + footer)"
 msgstr ""
 
-#: templates/admin/docs-page.php:209
+#: templates/admin/docs-page.php:210
 msgid "📥 Managing Entries"
 msgstr ""
 
-#: templates/admin/docs-page.php:211
+#: templates/admin/docs-page.php:212
 msgid "Go to <strong>InsightX Form → 📥 Entries</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:213
+#: templates/admin/docs-page.php:214
 msgid "Filters"
 msgstr ""
 
-#: templates/admin/docs-page.php:215
+#: templates/admin/docs-page.php:216
 msgid "Filter"
 msgstr ""
 
-#: templates/admin/docs-page.php:216
+#: templates/admin/docs-page.php:217
 msgid "View only the selected form (data shown in separate columns)"
 msgstr ""
 
-#: templates/admin/docs-page.php:217
+#: templates/admin/docs-page.php:218
 msgid "Date range"
 msgstr ""
 
-#: templates/admin/docs-page.php:217
+#: templates/admin/docs-page.php:218
 msgid "Filter by submission date (from - to)"
 msgstr ""
 
-#: templates/admin/docs-page.php:218
+#: templates/admin/docs-page.php:219
 #: templates/admin/entries-page.php:99
 msgid "Search"
 msgstr ""
 
-#: templates/admin/docs-page.php:218
+#: templates/admin/docs-page.php:219
 msgid "Type a name / phone / email / IP"
 msgstr ""
 
-#: templates/admin/docs-page.php:219
+#: templates/admin/docs-page.php:220
 msgid "Status bar"
 msgstr ""
 
-#: templates/admin/docs-page.php:219
+#: templates/admin/docs-page.php:220
 msgid "Click the bar at the top to filter by status"
 msgstr ""
 
-#: templates/admin/docs-page.php:222
+#: templates/admin/docs-page.php:223
 msgid "Status System"
 msgstr ""
 
-#: templates/admin/docs-page.php:224
+#: templates/admin/docs-page.php:225
 msgid "Meaning"
 msgstr ""
 
-#: templates/admin/docs-page.php:225
+#: templates/admin/docs-page.php:226
 msgid "🔵 New"
 msgstr ""
 
-#: templates/admin/docs-page.php:225
+#: templates/admin/docs-page.php:226
 msgid "New submission, not yet handled"
 msgstr ""
 
-#: templates/admin/docs-page.php:226
+#: templates/admin/docs-page.php:227
 msgid "🟡 In Progress"
 msgstr ""
 
-#: templates/admin/docs-page.php:226
+#: templates/admin/docs-page.php:227
 msgid "Being contacted / handled"
 msgstr ""
 
-#: templates/admin/docs-page.php:227
+#: templates/admin/docs-page.php:228
 msgid "✅ Completed"
 msgstr ""
 
-#: templates/admin/docs-page.php:227
+#: templates/admin/docs-page.php:228
 msgid "Handled completely"
 msgstr ""
 
-#: templates/admin/docs-page.php:228
+#: templates/admin/docs-page.php:229
 msgid "🔴 Trash"
 msgstr ""
 
-#: templates/admin/docs-page.php:228
+#: templates/admin/docs-page.php:229
 msgid "Spam or irrelevant data"
 msgstr ""
 
-#: templates/admin/docs-page.php:230
+#: templates/admin/docs-page.php:231
 msgid "Change the status from the dropdown in each row, or select multiple entries and use Bulk Actions"
 msgstr ""
 
-#: templates/admin/docs-page.php:232
+#: templates/admin/docs-page.php:233
 msgid "Admin Notes"
 msgstr ""
 
-#: templates/admin/docs-page.php:233
+#: templates/admin/docs-page.php:234
 msgid "Click <strong>\"✏️ + Add Note\"</strong> to save a message, e.g. \"Called the customer\" — saved instantly without reloading"
 msgstr ""
 
-#: templates/admin/docs-page.php:238
+#: templates/admin/docs-page.php:239
 msgid "📊 CSV Export & Dashboard"
 msgstr ""
 
-#: templates/admin/docs-page.php:240
+#: templates/admin/docs-page.php:241
 msgid "CSV Export"
 msgstr ""
 
-#: templates/admin/docs-page.php:241
+#: templates/admin/docs-page.php:242
 msgid "Set the filters you want (form / date / status)"
 msgstr ""
 
-#: templates/admin/docs-page.php:242
+#: templates/admin/docs-page.php:243
 msgid "Click the <strong>\"📊 Export CSV\"</strong> button at the top right"
 msgstr ""
 
-#: templates/admin/docs-page.php:243
+#: templates/admin/docs-page.php:244
 msgid "The CSV file downloads automatically (Thai language supported)"
 msgstr ""
 
-#: templates/admin/docs-page.php:246
+#: templates/admin/docs-page.php:247
 msgid "When you open <strong>WP-Admin → Dashboard</strong> you will see the \"📊 InsightX Form\" widget showing:"
 msgstr ""
 
-#: templates/admin/docs-page.php:248
+#: templates/admin/docs-page.php:249
 msgid "Statistics: Today / 7 days / 30 days / All time"
 msgstr ""
 
-#: templates/admin/docs-page.php:249
+#: templates/admin/docs-page.php:250
 msgid "Bar chart of status proportions"
 msgstr ""
 
-#: templates/admin/docs-page.php:250
+#: templates/admin/docs-page.php:251
 msgid "The 5 latest entries with a \"View all\" link"
 msgstr ""
 
-#: templates/admin/docs-page.php:256
+#: templates/admin/docs-page.php:257
 msgid "📈 Analytics"
 msgstr ""
 
-#: templates/admin/docs-page.php:258
+#: templates/admin/docs-page.php:259
 msgid "Go to <strong>InsightX Form → 📊 Analytics</strong>"
 msgstr ""
 
-#: templates/admin/docs-page.php:260
+#: templates/admin/docs-page.php:261
 msgid "Stat cards: all entries, entries in the selected range (compared with the previous period), today and average per day"
 msgstr ""
 
-#: templates/admin/docs-page.php:261
+#: templates/admin/docs-page.php:262
 msgid "Daily submissions line chart"
 msgstr ""
 
-#: templates/admin/docs-page.php:262
+#: templates/admin/docs-page.php:263
 msgid "Status breakdown (doughnut chart)"
 msgstr ""
 
-#: templates/admin/docs-page.php:263
+#: templates/admin/docs-page.php:264
 msgid "Top forms and the latest entries"
 msgstr ""
 
-#: templates/admin/docs-page.php:265
+#: templates/admin/docs-page.php:266
 msgid "Choose a range at the top right: 7 / 30 / 90 days, 1 year or a custom date range"
 msgstr ""
 
-#: templates/admin/docs-page.php:270
+#: templates/admin/docs-page.php:271
 msgid "❓ Frequently Asked Questions (FAQ)"
 msgstr ""
 
-#: templates/admin/docs-page.php:272
+#: templates/admin/docs-page.php:273
 msgid "The form is not sending email — what should I do?"
 msgstr ""
 
-#: templates/admin/docs-page.php:273
+#: templates/admin/docs-page.php:274
 msgid "Check your SMTP settings → use the \"Send Test Email\" button to see the error message"
 msgstr ""
 
-#: templates/admin/docs-page.php:275
+#: templates/admin/docs-page.php:276
 msgid "Which email provider should I choose?"
 msgstr ""
 
-#: templates/admin/docs-page.php:276
+#: templates/admin/docs-page.php:277
 msgid "Google Workspace → Google. Your own domain without a mail server → Resend or Cloudflare. A mail server from your host or another provider → Custom."
 msgstr ""
 
-#: templates/admin/docs-page.php:278
+#: templates/admin/docs-page.php:279
 msgid "Customer entered an email but did not receive the confirmation email?"
 msgstr ""
 
-#: templates/admin/docs-page.php:279
+#: templates/admin/docs-page.php:280
 msgid "Make sure the form has an <code>Email</code> field — the system automatically sends the confirmation email to that address"
 msgstr ""
 
-#: templates/admin/docs-page.php:281
+#: templates/admin/docs-page.php:282
 msgid "Can I use the same form on multiple pages?"
 msgstr ""
 
-#: templates/admin/docs-page.php:282
+#: templates/admin/docs-page.php:283
 msgid "Yes — copy the same shortcode and paste it on as many pages as you like"
 msgstr ""
 
-#: templates/admin/docs-page.php:284
+#: templates/admin/docs-page.php:285
 msgid "Will my data be lost after updating the plugin?"
 msgstr ""
 
-#: templates/admin/docs-page.php:285
+#: templates/admin/docs-page.php:286
 msgid "No — data is stored in the WordPress database, separate from the plugin files"
 msgstr ""
 
-#: templates/admin/docs-page.php:287
+#: templates/admin/docs-page.php:288
 msgid "Is the SMTP password secure?"
 msgstr ""
 
-#: templates/admin/docs-page.php:288
+#: templates/admin/docs-page.php:289
 msgid "Yes — the password is encrypted with AES-256-CBC using WordPress authentication salts as the key before being saved to the database"
 msgstr ""
 
-#: templates/admin/docs-page.php:290
+#: templates/admin/docs-page.php:291
 msgid "Will data be deleted when the plugin is uninstalled?"
 msgstr ""
 
-#: templates/admin/docs-page.php:291
+#: templates/admin/docs-page.php:292
 msgid "Yes — uninstalling the plugin deletes all data tables and settings. If you want to keep your data, export a CSV first"
 msgstr ""
 
@@ -1696,31 +1770,35 @@ msgstr ""
 msgid "Data"
 msgstr ""
 
-#: templates/admin/entries-page.php:150
+#: templates/admin/entries-page.php:149
+msgid "Files"
+msgstr ""
+
+#: templates/admin/entries-page.php:151
 msgid "Note"
 msgstr ""
 
-#: templates/admin/entries-page.php:190
+#: templates/admin/entries-page.php:197
 msgid "Click to edit note"
 msgstr ""
 
-#: templates/admin/entries-page.php:199
+#: templates/admin/entries-page.php:206
 msgid "Add a note for this entry..."
 msgstr ""
 
-#: templates/admin/entries-page.php:202
+#: templates/admin/entries-page.php:209
 msgid "Cancel"
 msgstr ""
 
-#: templates/admin/entries-page.php:209
+#: templates/admin/entries-page.php:216
 msgid "Confirm deletion?"
 msgstr ""
 
-#: templates/admin/entries-page.php:209
+#: templates/admin/entries-page.php:216
 msgid "🗑️ Delete"
 msgstr ""
 
-#: templates/admin/entries-page.php:217
+#: templates/admin/entries-page.php:224
 msgid "No matching entries found, or no form submissions yet."
 msgstr ""
 
@@ -1752,212 +1830,196 @@ msgstr ""
 msgid "🔔 Admin Notification"
 msgstr ""
 
-#: templates/admin/settings-page.php:51
-msgid "Enable admin email notifications"
-msgstr ""
-
-#: src/LineNotify.php
-msgid "🔔 New submission"
-msgstr ""
-
-#. translators: %s: form title.
-#: src/LineNotify.php
-msgid "📩 New submission: %s"
-msgstr ""
-
-#: src/Admin.php
-msgid "❌ Failed to encrypt the LINE Channel Access Token — the new value was not saved (the previous value is kept). Please check your server's OpenSSL."
-msgstr ""
-
-#: templates/admin/settings-page.php
+#: templates/admin/settings-page.php:49
 msgid "Choose how you are notified of new submissions: email, LINE, or both. The customer confirmation email is not affected."
 msgstr ""
 
-#: templates/admin/settings-page.php
+#: templates/admin/settings-page.php:55
 msgid "📧 Email (SMTP)"
 msgstr ""
 
-#: templates/admin/settings-page.php
-msgid "💬 LINE OA"
-msgstr ""
-
-#: templates/admin/settings-page.php
-msgid "Channel Access Token (long-lived)"
-msgstr ""
-
-#: templates/admin/settings-page.php
-msgid "LINE Developers Console → your Messaging API channel → Messaging API tab. Leave empty to keep the saved token."
-msgstr ""
-
-#: templates/admin/settings-page.php
-msgid "Send to (User ID / Group ID)"
-msgstr ""
-
-#: templates/admin/settings-page.php
-msgid "Separate multiple IDs with commas. Your own User ID is under Basic settings → \"Your user ID\". Each recipient must have added the OA as a friend (or the OA must be in the group)."
-msgstr ""
-
-#: templates/admin/settings-page.php:55
+#: templates/admin/settings-page.php:59
 msgid "e.g. admin@example.com"
 msgstr ""
 
 #. translators: %s: fallback admin email address wrapped in <code> tags.
-#: templates/admin/settings-page.php:58
+#: templates/admin/settings-page.php:62
 #, php-format
 msgid "Recipient email (if left empty, emails will be sent to: %s)"
 msgstr ""
 
-#: templates/admin/settings-page.php:75
-msgid "📧 Email Settings (SMTP)"
+#: templates/admin/settings-page.php:72
+msgid "💬 LINE OA"
+msgstr ""
+
+#: templates/admin/settings-page.php:76
+msgid "Channel Access Token (long-lived)"
+msgstr ""
+
+#: templates/admin/settings-page.php:78
+msgid "LINE Developers Console → your Messaging API channel → Messaging API tab. Leave empty to keep the saved token."
+msgstr ""
+
+#: templates/admin/settings-page.php:81
+msgid "Send to (User ID / Group ID)"
 msgstr ""
 
 #: templates/admin/settings-page.php:83
+msgid "Separate multiple IDs with commas. Your own User ID is under Basic settings → \"Your user ID\". Each recipient must have added the OA as a friend (or the OA must be in the group)."
+msgstr ""
+
+#: templates/admin/settings-page.php:100
+msgid "📧 Email Settings (SMTP)"
+msgstr ""
+
+#: templates/admin/settings-page.php:108
 msgid "Enable SMTP"
 msgstr ""
 
-#: templates/admin/settings-page.php:104
+#: templates/admin/settings-page.php:129
 msgid "Custom"
 msgstr ""
 
-#: templates/admin/settings-page.php:107
-#: templates/admin/settings-page.php:108
+#: templates/admin/settings-page.php:132
+#: templates/admin/settings-page.php:133
 msgid "Authentication Method"
 msgstr ""
 
-#: templates/admin/settings-page.php:119
+#: templates/admin/settings-page.php:144
 msgid "App Password / Password (Basic Auth)"
 msgstr ""
 
-#: templates/admin/settings-page.php:141
+#: templates/admin/settings-page.php:166
 msgid "🔒 Password is encrypted before saving — leave empty to keep it unchanged."
 msgstr ""
 
-#: templates/admin/settings-page.php:147
+#: templates/admin/settings-page.php:172
 msgid "Connect"
 msgstr ""
 
+#: templates/admin/settings-page.php:175
+#: templates/admin/settings-page.php:198
+msgid "Disconnect"
+msgstr ""
+
 #. translators: 1: username "resend" in <code> tags, 2: link to the Resend API keys page.
-#: templates/admin/settings-page.php:156
+#: templates/admin/settings-page.php:184
 #, php-format
 msgid "Username is %1$s and Password is your API key from %2$s. The From Email domain must be verified in Resend."
 msgstr ""
 
 #. translators: 1: username "api_token" in <code> tags, 2: "Email Sending: Edit" permission name in <code> tags.
-#: templates/admin/settings-page.php:160
+#: templates/admin/settings-page.php:188
 #, php-format
 msgid "Username is %1$s and Password is a Cloudflare API token with the %2$s permission. The From Email domain must be onboarded under Email Service → Email Sending in Cloudflare."
 msgstr ""
 
-#: templates/admin/settings-page.php:169
+#: templates/admin/settings-page.php:197
 msgid "Connected"
 msgstr ""
 
-#: templates/admin/settings-page.php:170
-msgid "Disconnect"
-msgstr ""
-
-#: templates/admin/settings-page.php:174
+#: templates/admin/settings-page.php:202
 msgid "Not connected"
 msgstr ""
 
-#: templates/admin/settings-page.php:175
+#: templates/admin/settings-page.php:203
 msgid "Enter your Client ID / Secret. Changes are saved automatically before you connect."
 msgstr ""
 
-#: templates/admin/settings-page.php:188
+#: templates/admin/settings-page.php:216
 msgid "🔒 Encrypted before saving — leave empty to keep it unchanged."
 msgstr ""
 
-#: templates/admin/settings-page.php:193
+#: templates/admin/settings-page.php:221
 msgid "Copy this value into Google Cloud Console"
 msgstr ""
 
-#: templates/admin/settings-page.php:198
+#: templates/admin/settings-page.php:226
 msgid "Reconnect"
 msgstr ""
 
-#: templates/admin/settings-page.php:198
+#: templates/admin/settings-page.php:226
 msgid "Connect Account"
 msgstr ""
 
-#: templates/admin/settings-page.php:202
+#: templates/admin/settings-page.php:230
 msgid "💡 See the \"User Guide\" page for OAuth2 setup instructions"
 msgstr ""
 
-#: templates/admin/settings-page.php:203
+#: templates/admin/settings-page.php:231
 msgid "You need to register an OAuth app in Google Cloud Console (Gmail), then configure the Redirect URI above to match."
 msgstr ""
 
-#: templates/admin/settings-page.php:210
+#: templates/admin/settings-page.php:238
 msgid "From Email"
 msgstr ""
 
-#: templates/admin/settings-page.php:212
+#: templates/admin/settings-page.php:240
 msgid "Must be on a domain your provider has verified (required for Resend and Cloudflare). Leave empty to use the Username if it is an email address."
 msgstr ""
 
-#: templates/admin/settings-page.php:215
+#: templates/admin/settings-page.php:243
 msgid "From Name"
 msgstr ""
 
-#: templates/admin/settings-page.php:217
+#: templates/admin/settings-page.php:245
 msgid "Leave empty to use the site name."
 msgstr ""
 
-#: templates/admin/settings-page.php:225
+#: templates/admin/settings-page.php:253
 msgid "⚠️ Disable SSL Certificate Verification"
 msgstr ""
 
-#: templates/admin/settings-page.php:225
+#: templates/admin/settings-page.php:253
 msgid "(Development only)"
 msgstr ""
 
 #. translators: %s: "Not recommended for Production" label wrapped in <strong> tags.
-#: templates/admin/settings-page.php:229
+#: templates/admin/settings-page.php:257
 #, php-format
 msgid "Enable only when the server does not have a valid SSL certificate — %s"
 msgstr ""
 
 #. translators: %s: "Not recommended for Production" label wrapped in <strong> tags.
-#: templates/admin/settings-page.php:229
+#: templates/admin/settings-page.php:257
 msgid "Not recommended for Production"
 msgstr ""
 
-#: templates/admin/settings-page.php:236
+#: templates/admin/settings-page.php:264
 msgid "🛡️ Security Settings (Captcha)"
 msgstr ""
 
-#: templates/admin/settings-page.php:271
+#: templates/admin/settings-page.php:299
 msgid "Block form submissions when CAPTCHA is not configured (recommended)"
 msgstr ""
 
-#: templates/admin/settings-page.php:273
+#: templates/admin/settings-page.php:301
 msgid "When enabled, if the selected CAPTCHA service has no Secret Key, all form submissions will be rejected instead of allowed through — disable this only if you intentionally use forms without CAPTCHA."
 msgstr ""
 
-#: templates/admin/settings-page.php:278
+#: templates/admin/settings-page.php:306
 msgid "🌐 Trusted Proxies (for sites behind a Reverse Proxy / CDN)"
 msgstr ""
 
 #. translators: %1$s: CF-Connecting-IP header name wrapped in <code> tags, %2$s: X-Forwarded-For header name wrapped in <code> tags.
-#: templates/admin/settings-page.php:284
+#: templates/admin/settings-page.php:312
 #, php-format
 msgid "Enter the IPs or CIDRs of trusted proxies (e.g. Cloudflare, Nginx reverse proxy), one per line — the real user IP is only read from the %1$s / %2$s header when the request comes from these proxies."
 msgstr ""
 
-#: templates/admin/settings-page.php:285
+#: templates/admin/settings-page.php:313
 msgid "Leave empty = trust REMOTE_ADDR only (default, safest)"
 msgstr ""
 
-#: templates/admin/settings-page.php:294
+#: templates/admin/settings-page.php:322
 msgid "📨 Test Email Sending (SMTP Test)"
 msgstr ""
 
-#: templates/admin/settings-page.php:295
+#: templates/admin/settings-page.php:323
 msgid "Send a test email to the specified address to verify that your SMTP settings are correct."
 msgstr ""
 
-#: templates/admin/settings-page.php:298
+#: templates/admin/settings-page.php:326
 msgid "Recipient email:"
 msgstr ""
 
@@ -2042,13 +2104,24 @@ msgid "All rights reserved."
 msgstr ""
 
 #: templates/frontend/fields/choice-group.php:22
+#: templates/frontend/fields/multiselect.php:23
 msgid "No options have been configured by the admin yet"
+msgstr ""
+
+#. translators: 1: list of accepted file types, 2: size such as "10 MB".
+#: templates/frontend/fields/file.php:15
+#, php-format
+msgid "%1$s files, up to %2$s in total"
+msgstr ""
+
+#: templates/frontend/fields/multiselect.php:16
+msgid "Select all that apply"
 msgstr ""
 
 #: templates/frontend/fields/select.php:13
 msgid "Please select"
 msgstr ""
 
-#: templates/frontend/form.php:96
+#: templates/frontend/form.php:100
 msgid "Please fill in all required fields to submit the form."
 msgstr ""

@@ -2,6 +2,8 @@
 
 namespace ISXF\Repository;
 
+use ISXF\Files;
+
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /**
@@ -82,19 +84,21 @@ class EntryRepository {
      * @param array  $entry_data Sanitized field label => value map.
      * @param int    $form_id    Form post ID.
      * @param string $user_ip    Submitter IP.
+     * @param array  $files      Stored files (Files::store()).
      * @return int|false Rows inserted (1) or false on failure.
      */
-    public function insert_submission( $entry_data, $form_id, $user_ip ) {
+    public function insert_submission( $entry_data, $form_id, $user_ip, $files = [] ) {
         global $wpdb;
         $result = $wpdb->insert( self::table_name(), [
             'form_id'      => $form_id,
             'form_title'   => get_the_title( $form_id ),
             'entry_data'   => wp_json_encode( $entry_data, JSON_UNESCAPED_UNICODE ),
+            'entry_files'  => $files ? wp_json_encode( $files, JSON_UNESCAPED_UNICODE ) : null,
             'user_ip'      => $user_ip,
             'entry_status' => 'new',
             'admin_note'   => '',
             'created_at'   => current_datetime()->format( 'Y-m-d H:i:s' )
-        ], ['%d', '%s', '%s', '%s', '%s', '%s', '%s'] );
+        ], ['%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s'] );
         self::bump_cache_version();
         return $result;
     }
@@ -150,7 +154,9 @@ class EntryRepository {
      */
     public function delete( $entry_id ) {
         global $wpdb;
+        $files = $this->get_files( [ $entry_id ] );
         $result = $wpdb->delete( self::table_name(), [ 'id' => $entry_id ], ['%d'] );
+        if ( $result ) Files::delete( $files );
         self::bump_cache_version();
         return $result;
     }
@@ -166,10 +172,26 @@ class EntryRepository {
         if ( empty( $ids ) ) {
             return 0;
         }
+        $files = $this->get_files( $ids );
         $ids_placeholder = implode(',', array_fill(0, count($ids), '%d'));
         $result = $wpdb->query( $wpdb->prepare("DELETE FROM " . self::table_name() . " WHERE id IN ($ids_placeholder)", $ids) );
+        if ( $result ) Files::delete( $files );
         self::bump_cache_version();
         return $result;
+    }
+
+    /**
+     * Stored files of the given entries, as one flat list.
+     *
+     * @param int[] $ids Entry IDs.
+     * @return array[] Rows from Files::store().
+     */
+    public function get_files( $ids ) {
+        global $wpdb;
+        $ids = array_map( 'intval', $ids );
+        if ( ! $ids ) return [];
+        $rows = $wpdb->get_results( 'SELECT entry_files FROM ' . self::table_name() . ' WHERE entry_files IS NOT NULL AND id IN (' . implode( ',', $ids ) . ')' );
+        return array_merge( [], ...array_map( [ Files::class, 'of_entry' ], (array) $rows ) );
     }
 
     // ---------------------------------------------------------------- list page / export

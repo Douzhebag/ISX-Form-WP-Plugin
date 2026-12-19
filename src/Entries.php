@@ -30,7 +30,7 @@ class Entries {
     public function __construct() {
         $this->repo = new EntryRepository();
         add_action( 'admin_menu', [ $this, 'register_menu' ] );
-        add_action( 'isxf_form_after_submission', [ $this, 'save_to_db' ], 10, 3 );
+        add_action( 'isxf_form_after_submission', [ $this, 'save_to_db' ], 10, 4 );
         add_action( 'admin_init', [ $this, 'handle_backend_actions' ] );
         add_action( 'wp_dashboard_setup', [ $this, 'register_dashboard_widget' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_entries_assets' ] );
@@ -206,8 +206,8 @@ class Entries {
         }
     }
 
-    public function save_to_db( $entry_data, $form_id, $user_ip ) {
-        $this->repo->insert_submission( $entry_data, $form_id, $user_ip );
+    public function save_to_db( $entry_data, $form_id, $user_ip, $files = [] ) {
+        $this->repo->insert_submission( $entry_data, $form_id, $user_ip, $files );
     }
 
     private function get_form_headers( $form_id ) {

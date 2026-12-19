@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class AjaxHandler extends AbstractAjaxController {
 
     public function __construct() {
-        new SubmissionController();
+        new Rest( new SubmissionController() );
         new SettingsController();
         new EntriesController();
         new AnalyticsController();

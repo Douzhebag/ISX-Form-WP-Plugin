@@ -15,6 +15,7 @@
  * @var string $btn_radius      Button border radius in px ('' = default 6).
  * @var string $btn_font_size   Button font size in px ('' = default 16).
  * @var string $btn_label       Submit button text ('' = default "Submit Form").
+ * @var string $notify_email    Who is notified of this form's submissions ('' = site-wide setting).
  * @var string $btn_custom_css  Advanced custom CSS for the button (sanitized).
  */
 ?>
@@ -53,6 +54,12 @@
                     <textarea name="isxf_form_button_css" rows="4" class="large-text code" style="margin-top:8px;" placeholder="<?php esc_attr_e( 'e.g. box-shadow: 0 4px 12px rgba(0,0,0,.25); letter-spacing: 1px;', 'insightx-form' ); ?>"><?php echo esc_textarea( $btn_custom_css ); ?></textarea>
                     <p class="description" style="margin-top:4px;"><?php esc_html_e( 'CSS declarations only (no selector needed) — they are applied to this form’s submit button, scoped and sanitized automatically.', 'insightx-form' ); ?></p>
                 </details>
+            </div>
+
+            <div class="isxf-settings-panel" style="margin-bottom: 10px;">
+                <label for="isxf-notify-email" style="font-weight:bold; font-size:14px; margin-right:10px;"><?php esc_html_e( '🔔 Send submissions of this form to:', 'insightx-form' ); ?></label>
+                <input type="email" name="isxf_form_notify_email" id="isxf-notify-email" value="<?php echo esc_attr( $notify_email ); ?>" placeholder="name@example.com" style="min-width:280px;">
+                <p class="description" style="margin-top:5px;"><?php esc_html_e( 'Uploaded files are attached to this email. Leave empty to use the site-wide notification setting.', 'insightx-form' ); ?></p>
             </div>
 
             <div class="isxf-settings-panel">
@@ -133,6 +140,7 @@
                                         <option value="radio" <?php selected($field['type'], 'radio'); ?>><?php esc_html_e( 'Radio (choose 1 option)', 'insightx-form' ); ?></option>
                                         <option value="checkbox" <?php selected($field['type'], 'checkbox'); ?>><?php esc_html_e( 'Checkbox (choose multiple)', 'insightx-form' ); ?></option>
                                         <option value="multiselect" <?php selected($field['type'], 'multiselect'); ?>><?php esc_html_e( 'Dropdown + Checkbox (choose multiple)', 'insightx-form' ); ?></option>
+                                        <option value="file" <?php selected($field['type'], 'file'); ?>><?php esc_html_e( 'File upload', 'insightx-form' ); ?></option>
                                         <option value="heading" <?php selected($field['type'], 'heading'); ?>><?php esc_html_e( 'Heading (form heading)', 'insightx-form' ); ?></option>
                                     </select>
                                 </td>

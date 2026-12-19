@@ -122,6 +122,8 @@ class Admin {
                     'type_check_out'     => __( 'Check-out Date', 'insightx-form' ),
                     'type_radio'         => __( 'Radio (choose 1 option)', 'insightx-form' ),
                     'type_checkbox'      => __( 'Checkbox (choose multiple)', 'insightx-form' ),
+                    'type_file'          => __( 'File upload', 'insightx-form' ),
+                    'options_file'       => __( 'pdf, jpg, jpeg, png', 'insightx-form' ),
                     'type_multiselect'   => __( 'Dropdown + Checkbox (choose multiple)', 'insightx-form' ),
                     'type_heading'       => __( 'Heading (form heading)', 'insightx-form' ),
                 ],
@@ -388,6 +390,7 @@ class Admin {
             $btn_font_size   = get_post_meta( $post->ID, '_isxf_form_button_font_size', true );
             $btn_custom_css  = get_post_meta( $post->ID, '_isxf_form_button_css', true );
             $btn_label       = get_post_meta( $post->ID, '_isxf_form_button_text', true );
+            $notify_email    = get_post_meta( $post->ID, '_isxf_form_notify_email', true );
             
             if ( ! is_array($fields) || empty($fields) ) {
                 $fields = [[ 'name' => 'your_name', 'label' => __( 'Your Name', 'insightx-form' ), 'type' => 'text', 'width' => '100', 'options' => '', 'required' => 'yes' ]];
@@ -407,6 +410,7 @@ class Admin {
                 'btn_font_size'   => $btn_font_size,
                 'btn_custom_css'  => is_string( $btn_custom_css ) ? $btn_custom_css : '',
                 'btn_label'       => is_string( $btn_label ) ? $btn_label : '',
+                'notify_email'    => is_string( $notify_email ) ? $notify_email : '',
             ] );
         }
 
@@ -531,6 +535,10 @@ class Admin {
 
             if ( isset( $_POST['isxf_form_email_type'] ) ) {
                 update_post_meta( $post_id, '_isxf_form_email_type', sanitize_text_field( $_POST['isxf_form_email_type'] ) );
+            }
+
+            if ( isset( $_POST['isxf_form_notify_email'] ) ) {
+                update_post_meta( $post_id, '_isxf_form_notify_email', sanitize_email( wp_unslash( $_POST['isxf_form_notify_email'] ) ) );
             }
 
             // Save custom email template fields

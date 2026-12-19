@@ -28,7 +28,7 @@
  */
 ?>
         <div class="isxf-form-container isxf-form-<?php echo esc_attr( $form_id ); ?>"<?php if ( ! empty( $button_style ) ) echo ' style="' . esc_attr( $button_style ) . '"'; ?>>
-            <form class="advanced-contact-form" method="POST" novalidate>
+            <form class="advanced-contact-form" method="POST" enctype="multipart/form-data" novalidate>
                 <?php wp_nonce_field( 'isxf_secure_nonce', 'isxf_nonce' ); ?>
                 <input type="hidden" name="action" value="isxf_submit_form">
                 <input type="hidden" name="isxf_form_id" value="<?php echo esc_attr($form_id); ?>">
@@ -79,6 +79,9 @@
                                 
                                 <?php elseif ( $f['type'] === 'select' ) : ?>
                                     <?php \ISXF\Template::render( 'frontend/fields/select', [ 'f' => $f, 'options_array' => $options_array, 'field_id' => $field_id, 'error_id' => $error_id, 'is_required' => $is_required ] ); ?>
+
+                                <?php elseif ( $f['type'] === 'file' ) : ?>
+                                    <?php \ISXF\Template::render( 'frontend/fields/file', [ 'f' => $f, 'field_id' => $field_id, 'error_id' => $error_id, 'is_required' => $is_required ] ); ?>
 
                                 <?php else : ?>
                                     <?php \ISXF\Template::render( 'frontend/fields/input', [ 'f' => $f, 'input_class' => $input_class, 'field_id' => $field_id, 'error_id' => $error_id, 'is_required' => $is_required ] ); ?>

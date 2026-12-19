@@ -218,6 +218,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
+            let uploadSize = 0;
+            form.querySelectorAll('input[type="file"]').forEach(input => {
+                if (input.files.length) uploadSize += input.files[0].size;
+                if (uploadSize > isxf_env.max_upload && !firstInvalid) {
+                    firstInvalid = input.closest('.isxf-field-wrapper');
+                    setFieldError(firstInvalid, isxf_env.i18n.files_too_large);
+                }
+            });
+
             return firstInvalid;
         }
 
