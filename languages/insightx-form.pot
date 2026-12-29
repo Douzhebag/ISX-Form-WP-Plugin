@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: InsightX Form 0.17.0\n"
+"Project-Id-Version: InsightX Form 0.18.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/insightx-form-src\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1113,10 +1113,6 @@ msgstr ""
 msgid "Short text (name, address)"
 msgstr ""
 
-#: templates/admin/docs-page.php:56
-msgid "Long text"
-msgstr ""
-
 #: templates/admin/docs-page.php:57
 msgid "Email — the system automatically sends a confirmation email to the customer"
 msgstr ""
@@ -1127,10 +1123,6 @@ msgstr ""
 
 #: templates/admin/docs-page.php:59
 msgid "Numbers"
-msgstr ""
-
-#: templates/admin/docs-page.php:60
-msgid "Date picker (Check-in/out are linked automatically)"
 msgstr ""
 
 #: templates/admin/docs-page.php:61
@@ -2124,4 +2116,60 @@ msgstr ""
 
 #: templates/frontend/form.php:100
 msgid "Please fill in all required fields to submit the form."
+msgstr ""
+
+#: src/Admin.php:128
+#: templates/admin/builder-meta-box.php:144
+msgid "Consent (single checkbox)"
+msgstr ""
+
+#: src/Admin.php:129
+#: templates/admin/builder-meta-box.php:145
+msgid "Stay anonymous (single checkbox)"
+msgstr ""
+
+#: src/Admin.php:130
+msgid "Max characters, e.g. 800"
+msgstr ""
+
+#: src/Admin.php:131
+msgid "past or any (empty = from today)"
+msgstr ""
+
+#: src/Admin.php:132
+msgid "Fields it makes optional, e.g. first_name,phone"
+msgstr ""
+
+#: templates/frontend/fields/file.php:13
+msgid "Choose file"
+msgstr ""
+
+#: templates/frontend/fields/file.php:14
+msgid "No file chosen"
+msgstr ""
+
+#. translators: 1: field label, 2: maximum number of characters.
+#: src/Ajax/SubmissionController.php:148
+#, php-format
+msgid "%1$s: please use no more than %2$d characters"
+msgstr ""
+
+#: src/Ajax/SubmissionController.php:151
+msgid "Yes"
+msgstr ""
+
+#: templates/admin/docs-page.php:56
+msgid "Long text. Options sets the maximum number of characters, e.g. 800"
+msgstr ""
+
+#: templates/admin/docs-page.php:60
+msgid "Date picker (Check-in/out are linked automatically). For Date, Options: empty = from today on, past = up to today, any = every day"
+msgstr ""
+
+#: templates/admin/docs-page.php:63
+msgid "One checkbox; its label is the statement to accept"
+msgstr ""
+
+#: templates/admin/docs-page.php:64
+msgid "One checkbox. When ticked, the fields listed in Options (field names, comma-separated) may stay empty and the IP address is not stored"
 msgstr ""

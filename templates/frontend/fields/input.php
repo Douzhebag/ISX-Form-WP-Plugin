@@ -11,4 +11,4 @@
  */
 ?>
 <?php $input_type = in_array($f['type'], ['date', 'check_in', 'check_out']) ? 'text' : $f['type']; ?>
-                                    <input type="<?php echo esc_attr($input_type); ?>" class="<?php echo esc_attr($input_class); ?>" id="<?php echo esc_attr($field_id); ?>" name="<?php echo esc_attr($f['name']); ?>" placeholder="<?php echo esc_attr(!empty($f['placeholder']) ? $f['placeholder'] : $f['label']); ?>"<?php if ( $is_required ) echo ' aria-required="true"'; ?> aria-describedby="<?php echo esc_attr($error_id); ?>">
+                                    <input type="<?php echo esc_attr($input_type); ?>" class="<?php echo esc_attr($input_class); ?>" id="<?php echo esc_attr($field_id); ?>" name="<?php echo esc_attr($f['name']); ?>" placeholder="<?php echo esc_attr(!empty($f['placeholder']) ? $f['placeholder'] : $f['label']); ?>"<?php if ( $f['type'] === 'date' ) echo ' data-range="' . esc_attr( \ISXF\Frontend::date_range( $f ) ) . '"'; ?><?php if ( $is_required ) echo ' aria-required="true"'; ?> aria-describedby="<?php echo esc_attr($error_id); ?>">

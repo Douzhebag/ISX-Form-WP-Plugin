@@ -1055,10 +1055,6 @@ msgstr "คำอธิบาย"
 msgid "Short text (name, address)"
 msgstr "ข้อความสั้น (ชื่อ, ที่อยู่)"
 
-#: templates/admin/docs-page.php:56
-msgid "Long text"
-msgstr "ข้อความยาว"
-
 #: templates/admin/docs-page.php:57
 msgid "Email — the system automatically sends a confirmation email to the customer"
 msgstr "อีเมล — ระบบจะส่งอีเมลยืนยันให้ลูกค้าอัตโนมัติ"
@@ -1070,10 +1066,6 @@ msgstr "เบอร์โทร (จำกัดตัวเลข)"
 #: templates/admin/docs-page.php:59
 msgid "Numbers"
 msgstr "ตัวเลข"
-
-#: templates/admin/docs-page.php:60
-msgid "Date picker (Check-in/out are linked automatically)"
-msgstr "ปฏิทินเลือกวันที่ (Check-in/out เชื่อมกันอัตโนมัติ)"
 
 #: templates/admin/docs-page.php:61
 msgid "Options — enter them separated by commas, e.g."
@@ -2134,3 +2126,59 @@ msgstr "🔔 ส่งข้อมูลของฟอร์มนี้ไป�
 #: templates/admin/builder-meta-box.php:62
 msgid "Uploaded files are attached to this email. Leave empty to use the site-wide notification setting."
 msgstr "ไฟล์ที่อัปโหลดจะแนบไปกับอีเมลนี้ เว้นว่างเพื่อใช้ค่าแจ้งเตือนรวมของเว็บ"
+
+#: src/Admin.php:128
+#: templates/admin/builder-meta-box.php:144
+msgid "Consent (single checkbox)"
+msgstr "คำยินยอม / คำรับรอง (checkbox เดียว)"
+
+#: src/Admin.php:129
+#: templates/admin/builder-meta-box.php:145
+msgid "Stay anonymous (single checkbox)"
+msgstr "ไม่เปิดเผยตัวตน (checkbox เดียว)"
+
+#: src/Admin.php:130
+msgid "Max characters, e.g. 800"
+msgstr "จำนวนตัวอักษรสูงสุด เช่น 800"
+
+#: src/Admin.php:131
+msgid "past or any (empty = from today)"
+msgstr "past หรือ any (เว้นว่าง = ตั้งแต่วันนี้)"
+
+#: src/Admin.php:132
+msgid "Fields it makes optional, e.g. first_name,phone"
+msgstr "ฟิลด์ที่เว้นว่างได้ เช่น first_name,phone"
+
+#: templates/frontend/fields/file.php:13
+msgid "Choose file"
+msgstr "เลือกไฟล์"
+
+#: templates/frontend/fields/file.php:14
+msgid "No file chosen"
+msgstr "ยังไม่ได้เลือกไฟล์"
+
+#. translators: 1: field label, 2: maximum number of characters.
+#: src/Ajax/SubmissionController.php:148
+#, php-format
+msgid "%1$s: please use no more than %2$d characters"
+msgstr "%1$s: กรอกได้ไม่เกิน %2$d ตัวอักษร"
+
+#: src/Ajax/SubmissionController.php:151
+msgid "Yes"
+msgstr "ใช่"
+
+#: templates/admin/docs-page.php:56
+msgid "Long text. Options sets the maximum number of characters, e.g. 800"
+msgstr "ข้อความยาว ใส่ตัวเลขในช่องตัวเลือกเพื่อจำกัดจำนวนตัวอักษร เช่น 800"
+
+#: templates/admin/docs-page.php:60
+msgid "Date picker (Check-in/out are linked automatically). For Date, Options: empty = from today on, past = up to today, any = every day"
+msgstr "ปฏิทินเลือกวันที่ (Check-in/out เชื่อมกันอัตโนมัติ) ช่องตัวเลือกของ Date: เว้นว่าง = ตั้งแต่วันนี้, past = ไม่เกินวันนี้, any = ทุกวัน"
+
+#: templates/admin/docs-page.php:63
+msgid "One checkbox; its label is the statement to accept"
+msgstr "checkbox เดียว ใช้ชื่อฟิลด์เป็นข้อความที่ให้ยอมรับ"
+
+#: templates/admin/docs-page.php:64
+msgid "One checkbox. When ticked, the fields listed in Options (field names, comma-separated) may stay empty and the IP address is not stored"
+msgstr "checkbox เดียว ติ๊กแล้วฟิลด์ที่ระบุในช่องตัวเลือก (Field Name คั่นด้วย comma) เว้นว่างได้ และไม่บันทึก IP"

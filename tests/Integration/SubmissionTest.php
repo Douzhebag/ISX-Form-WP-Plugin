@@ -232,4 +232,67 @@ class SubmissionTest extends WP_Ajax_UnitTestCase {
         // Exact match: no recipient address, SMTP reply or HTML entity reaches the visitor.
         $this->assertSame( 'บันทึกข้อมูลแล้ว แต่ส่งอีเมลไม่ผ่าน', $response['data']['message'] );
     }
+
+    /** Replace the form's fields with a small complaint form. */
+    private function use_complaint_fields(): void {
+        update_post_meta(
+            $this->form_id,
+            '_isxf_form_fields',
+            [
+                [ 'type' => 'text', 'name' => 'full_name', 'label' => 'ชื่อ', 'required' => 'yes' ],
+                [ 'type' => 'tel', 'name' => 'phone', 'label' => 'เบอร์โทร', 'required' => 'yes' ],
+                [ 'type' => 'email', 'name' => 'email', 'label' => 'อีเมล', 'required' => 'no' ],
+                [ 'type' => 'anonymous', 'name' => 'anonymous', 'label' => 'ไม่ประสงค์เปิดเผยตัวตน', 'required' => 'no', 'options' => 'full_name, phone' ],
+                [ 'type' => 'textarea', 'name' => 'message', 'label' => 'รายละเอียด', 'required' => 'yes', 'options' => '10' ],
+                [ 'type' => 'consent', 'name' => 'certify', 'label' => 'ขอรับรอง', 'required' => 'yes' ],
+            ]
+        );
+    }
+
+    public function test_anonymous_makes_listed_fields_optional_and_drops_the_ip(): void {
+        $this->use_complaint_fields();
+        $this->post_valid_submission( [ 'full_name' => '', 'phone' => '', 'message' => 'ทดสอบ', 'anonymous' => '1', 'certify' => '1' ] );
+
+        $response = $this->handle_ajax();
+
+        $this->assertTrue( $response['success'], $this->_last_response );
+        global $wpdb;
+        $row = $wpdb->get_row( "SELECT * FROM {$wpdb->prefix}isxf_form_entries ORDER BY id DESC LIMIT 1", ARRAY_A );
+        $this->assertSame( '', $row['user_ip'], 'The IP of an anonymous sender must not be stored' );
+        $data = json_decode( $row['entry_data'], true );
+        $this->assertSame( '', $data['ชื่อ'] );
+        $this->assertSame( 'ใช่', $data['ไม่ประสงค์เปิดเผยตัวตน'] );
+        // The rate limit still applies to the sender.
+        $this->assertNotFalse( get_transient( 'isxf_limit_' . md5( '127.0.0.1' ) ) );
+    }
+
+    public function test_listed_fields_stay_required_without_anonymous(): void {
+        $this->use_complaint_fields();
+        $this->post_valid_submission( [ 'full_name' => '', 'phone' => '', 'message' => 'ทดสอบ', 'certify' => '1' ] );
+
+        $this->assertSame( 'กรุณากรอก: ชื่อ', $this->handle_ajax()['data']['message'] );
+    }
+
+    public function test_required_consent_must_be_ticked(): void {
+        $this->use_complaint_fields();
+        $this->post_valid_submission( [ 'phone' => '0800000000', 'message' => 'ทดสอบ' ] );
+
+        $this->assertSame( 'กรุณากรอก: ขอรับรอง', $this->handle_ajax()['data']['message'] );
+    }
+
+    public function test_textarea_limit_counts_characters_not_bytes(): void {
+        $this->use_complaint_fields();
+        // Ten characters with a CRLF line break: exactly at the limit.
+        $this->post_valid_submission( [ 'phone' => '0800000000', 'message' => "กขคงจ\r\nฉชซฌ", 'certify' => '1' ] );
+        $this->assertTrue( $this->handle_ajax()['success'], $this->_last_response );
+    }
+
+    public function test_textarea_over_the_limit_is_rejected(): void {
+        $this->use_complaint_fields();
+        $this->post_valid_submission( [ 'phone' => '0800000000', 'message' => str_repeat( 'ก', 11 ), 'certify' => '1' ] );
+
+        $response = $this->handle_ajax();
+        $this->assertFalse( $response['success'] );
+        $this->assertSame( 'รายละเอียด: กรอกได้ไม่เกิน 10 ตัวอักษร', $response['data']['message'] );
+    }
 }

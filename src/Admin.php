@@ -125,6 +125,11 @@ class Admin {
                     'type_file'          => __( 'File upload', 'insightx-form' ),
                     'options_file'       => __( 'pdf, jpg, jpeg, png', 'insightx-form' ),
                     'type_multiselect'   => __( 'Dropdown + Checkbox (choose multiple)', 'insightx-form' ),
+                    'type_consent'       => __( 'Consent (single checkbox)', 'insightx-form' ),
+                    'type_anonymous'     => __( 'Stay anonymous (single checkbox)', 'insightx-form' ),
+                    'options_textarea'   => __( 'Max characters, e.g. 800', 'insightx-form' ),
+                    'options_date'       => __( 'past or any (empty = from today)', 'insightx-form' ),
+                    'options_anonymous'  => __( 'Fields it makes optional, e.g. first_name,phone', 'insightx-form' ),
                     'type_heading'       => __( 'Heading (form heading)', 'insightx-form' ),
                 ],
             ]);

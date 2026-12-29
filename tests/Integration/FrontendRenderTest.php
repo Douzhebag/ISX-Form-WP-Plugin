@@ -218,4 +218,27 @@ class FrontendRenderTest extends WP_UnitTestCase {
 
         $this->assertStringContainsString( '<option value="">Pick a topic</option>', $html );
     }
+
+    public function test_options_of_textarea_date_consent_and_anonymous(): void {
+        update_post_meta(
+            $this->form_id,
+            '_isxf_form_fields',
+            [
+                [ 'type' => 'textarea', 'name' => 'message', 'label' => 'Message', 'required' => 'yes', 'options' => '800' ],
+                [ 'type' => 'date', 'name' => 'seen_on', 'label' => 'Seen on', 'required' => 'yes', 'options' => 'past' ],
+                [ 'type' => 'date', 'name' => 'visit_on', 'label' => 'Visit on', 'required' => 'no', 'options' => '' ],
+                [ 'type' => 'anonymous', 'name' => 'anonymous', 'label' => 'Stay anonymous', 'required' => 'no', 'options' => 'Full_Name, phone,' ],
+                [ 'type' => 'consent', 'name' => 'certify', 'label' => 'I certify <b>this</b>', 'required' => 'yes' ],
+            ]
+        );
+        $html = do_shortcode( '[isxf_form id="' . $this->form_id . '"]' );
+
+        $this->assertStringContainsString( 'maxlength="800"', $html );
+        $this->assertStringContainsString( '0/800', $html );
+        $this->assertStringContainsString( 'data-range="past"', $html );
+        $this->assertStringContainsString( 'data-range="future"', $html );
+        $this->assertStringContainsString( 'data-optional="full_name phone"', $html );
+        $this->assertStringContainsString( 'I certify &lt;b&gt;this&lt;/b&gt;', $html );
+        $this->assertSame( 0, substr_count( $this->html, 'maxlength' ), 'No limit unless the Options column sets one' );
+    }
 }

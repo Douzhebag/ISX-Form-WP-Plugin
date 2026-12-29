@@ -59,6 +59,9 @@
                             
                             <?php if ( $f['type'] === 'heading' ) : ?>
                                 <?php \ISXF\Template::render( 'frontend/fields/heading', [ 'f' => $f ] ); ?>
+                            <?php elseif ( in_array( $f['type'], [ 'consent', 'anonymous' ], true ) ) : ?>
+                                <?php \ISXF\Template::render( 'frontend/fields/single-checkbox', [ 'f' => $f, 'field_id' => $field_id, 'error_id' => $error_id, 'is_required' => $is_required ] ); ?>
+                                <p class="isxf-field-error" id="<?php echo esc_attr($error_id); ?>" role="alert" hidden></p>
                             <?php elseif ( $is_choice ) : ?>
                                 <fieldset class="isxf-choice-fieldset">
                                     <legend class="isxf-field-label isxf-choice-legend">

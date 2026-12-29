@@ -3,6 +3,7 @@
 namespace ISXF\Ajax;
 
 use ISXF\Files;
+use ISXF\Frontend;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -103,8 +104,19 @@ class SubmissionController extends AbstractAjaxController {
             return new \WP_Error( 'isxf_rejected', __( 'Form data not found.', 'insightx-form' ) );
         }
 
+        // A ticked "anonymous" field makes the fields it lists optional and keeps the IP out of the record.
+        $anonymous = false;
+        $optional  = [];
+        foreach ( $fields as $field ) {
+            if ( $field['type'] === 'anonymous' && ! empty( $_POST[ $field['name'] ] ) ) {
+                $anonymous = true;
+                $optional  = array_merge( $optional, Frontend::optional_when_anonymous( $field ) );
+            }
+        }
+
         foreach ( $fields as $field ) {
             if ( $field['type'] === 'heading' ) continue;
+            if ( in_array( $field['name'], $optional, true ) ) $field['required'] = 'no';
 
             if ( $field['type'] === 'file' ) {
                 $upload = Files::check( $field );
@@ -128,7 +140,15 @@ class SubmissionController extends AbstractAjaxController {
                     $customer_email = $clean_val;
                 }
             } elseif ( $field['type'] === 'textarea' ) {
-                $clean_val = sanitize_textarea_field($val);
+                $clean_val  = sanitize_textarea_field($val);
+                $max_length = Frontend::max_length( $field );
+                // Browsers count a line break as one character but send two (CRLF).
+                if ( $max_length && mb_strlen( str_replace( "\r\n", "\n", $clean_val ) ) > $max_length ) {
+                    /* translators: 1: field label, 2: maximum number of characters. */
+                    return new \WP_Error( 'isxf_rejected', sprintf( __( '%1$s: please use no more than %2$d characters', 'insightx-form' ), $field['label'], $max_length ) );
+                }
+            } elseif ( in_array( $field['type'], [ 'consent', 'anonymous' ], true ) ) {
+                $clean_val = $val ? __( 'Yes', 'insightx-form' ) : '';
             } else {
                 $clean_val = is_array($val) ? implode(', ', array_map('sanitize_text_field', $val)) : sanitize_text_field($val);
             }
@@ -146,6 +166,7 @@ class SubmissionController extends AbstractAjaxController {
             return new \WP_Error( 'isxf_rejected', $files->get_error_message() );
         }
 
+        if ( $anonymous ) $user_ip = ''; // Only the hashed rate-limit key below still depends on it.
         do_action( 'isxf_form_after_submission', $entry_data, $form_id, $user_ip, $files );
         set_transient( $limit_key, true, 30 );
 

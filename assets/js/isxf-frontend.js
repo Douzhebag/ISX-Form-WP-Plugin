@@ -112,6 +112,45 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        // --- Textarea character counter ------------------------------------
+
+        form.querySelectorAll('textarea[maxlength]').forEach(textarea => {
+            const counter = textarea.parentElement.querySelector('.isxf-char-count');
+            const update = () => { counter.textContent = textarea.value.length + '/' + textarea.maxLength; };
+            textarea.addEventListener('input', update);
+            form.addEventListener('reset', () => setTimeout(update));
+        });
+
+        // --- File picker: show the chosen file name ------------------------
+
+        form.querySelectorAll('.isxf-file').forEach(picker => {
+            const input = picker.querySelector('input');
+            const name = picker.querySelector('.isxf-file-name');
+            const empty = name.textContent;
+            const update = () => { name.textContent = input.files.length ? input.files[0].name : empty; };
+            input.addEventListener('change', update);
+            form.addEventListener('reset', () => setTimeout(update));
+        });
+
+        // --- Anonymous: the listed fields stop being required --------------
+
+        form.querySelectorAll('input[data-optional]').forEach(checkbox => {
+            const wrappers = checkbox.dataset.optional.split(' ')
+                .map(name => name && form.querySelector('[name="' + name + '"], [name="' + name + '[]"]'))
+                .map(field => field && field.closest('.isxf-field-wrapper'))
+                .filter(wrapper => wrapper && wrapper.dataset.required === 'yes');
+            const update = () => wrappers.forEach(wrapper => {
+                wrapper.dataset.required = checkbox.checked ? 'no' : 'yes';
+                wrapper.querySelectorAll('input, select, textarea').forEach(field => {
+                    field.setAttribute('aria-required', String(!checkbox.checked));
+                });
+                if (checkbox.checked) clearFieldError(wrapper);
+            });
+            // On the checkbox itself, so it runs before the form-level listeners below.
+            checkbox.addEventListener('change', update);
+            form.addEventListener('reset', () => setTimeout(() => { update(); validateFormState(); }));
+        });
+
         // --- Inline field errors (Phase 2.6) -------------------------------
 
         function getFieldErrorEl(wrapper) {
@@ -145,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // A required field counts as empty when nothing is typed / picked / checked.
         function isFieldEmpty(wrapper) {
             const type = wrapper.dataset.type;
-            if (type === 'radio' || type === 'checkbox' || type === 'multiselect') {
+            if (['radio', 'checkbox', 'multiselect', 'consent', 'anonymous'].includes(type)) {
                 return wrapper.querySelectorAll('input:checked').length === 0;
             }
             const field = wrapper.querySelector('input, select, textarea');
@@ -249,7 +288,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (typeof flatpickr !== 'undefined') {
             const normalDates = container.querySelectorAll(".isxf-modern-date");
             normalDates.forEach(el => {
-                flatpickr(el, { locale: "th", dateFormat: "d/m/Y", minDate: "today" });
+                const limits = { future: { minDate: "today" }, past: { maxDate: "today" }, any: {} };
+                flatpickr(el, { locale: "th", dateFormat: "d/m/Y", ...(limits[el.dataset.range] || limits.future) });
             });
 
             const checkInInput = container.querySelector(".isxf-date-check-in");

@@ -26,7 +26,7 @@ ob_start();
                             <p style="margin:18px 0 0; font-size:13px; color:#94a3b8;">
                                 <strong><?php esc_html_e( 'Date:', 'insightx-form' ); ?></strong> <?php echo esc_html( wp_date( 'Y-m-d H:i:s' ) ); ?>
                                 &nbsp;&middot;&nbsp;
-                                <strong><?php esc_html_e( 'IP Address:', 'insightx-form' ); ?></strong> <?php echo esc_html( $user_ip ); ?>
+                                <strong><?php esc_html_e( 'IP Address:', 'insightx-form' ); ?></strong> <?php echo esc_html( $user_ip !== '' ? $user_ip : '-' ); ?>
                             </p>
 <?php
 echo \ISXF\Template::get( 'emails/layout', [

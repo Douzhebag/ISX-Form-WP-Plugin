@@ -134,6 +134,27 @@ class Frontend {
         return [ 'vars' => implode( ';', $vars ), 'css' => $css ];
     }
 
+    /** Character limit of a textarea: its Options column, 0 = no limit. */
+    public static function max_length( $field ) {
+        return absint( trim( $field['options'] ?? '' ) );
+    }
+
+    /** Days a date field offers: 'future' (default, from today on), 'past' (up to today) or 'any'. */
+    public static function date_range( $field ) {
+        $range = strtolower( trim( $field['options'] ?? '' ) );
+        return in_array( $range, [ 'past', 'any' ], true ) ? $range : 'future';
+    }
+
+    /**
+     * Names of the fields an "anonymous" field makes optional: its Options column.
+     *
+     * @param array $field Field definition.
+     * @return string[]
+     */
+    public static function optional_when_anonymous( $field ) {
+        return array_values( array_filter( array_map( 'sanitize_key', explode( ',', $field['options'] ?? '' ) ), 'strlen' ) );
+    }
+
     /** Submit button text for a form; empty setting = the default "Submit Form". */
     public static function button_label( $form_id ) {
         $label = get_post_meta( $form_id, '_isxf_form_button_text', true );

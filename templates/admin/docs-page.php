@@ -53,13 +53,15 @@
                         <table>
                             <tr><th><?php esc_html_e( 'Type', 'insightx-form' ); ?></th><th><?php esc_html_e( 'Description', 'insightx-form' ); ?></th></tr>
                             <tr><td>Text</td><td><?php esc_html_e( 'Short text (name, address)', 'insightx-form' ); ?></td></tr>
-                            <tr><td>Textarea</td><td><?php esc_html_e( 'Long text', 'insightx-form' ); ?></td></tr>
+                            <tr><td>Textarea</td><td><?php esc_html_e( 'Long text. Options sets the maximum number of characters, e.g. 800', 'insightx-form' ); ?></td></tr>
                             <tr><td>Email</td><td><?php esc_html_e( 'Email — the system automatically sends a confirmation email to the customer', 'insightx-form' ); ?></td></tr>
                             <tr><td>Telephone</td><td><?php esc_html_e( 'Phone number (digits only)', 'insightx-form' ); ?></td></tr>
                             <tr><td>Number</td><td><?php esc_html_e( 'Numbers', 'insightx-form' ); ?></td></tr>
-                            <tr><td>Date / Check-in / Check-out</td><td><?php esc_html_e( 'Date picker (Check-in/out are linked automatically)', 'insightx-form' ); ?></td></tr>
+                            <tr><td>Date / Check-in / Check-out</td><td><?php esc_html_e( 'Date picker (Check-in/out are linked automatically). For Date, Options: empty = from today on, past = up to today, any = every day', 'insightx-form' ); ?></td></tr>
                             <tr><td>Select / Radio / Checkbox</td><td><?php esc_html_e( 'Options — enter them separated by commas, e.g.', 'insightx-form' ); ?> <code>ห้อง A, ห้อง B</code></td></tr>
                             <tr><td>Dropdown + Checkbox</td><td><?php esc_html_e( 'Dropdown that opens a checkbox list (choose multiple). Options are comma-separated like Select; Placeholder sets the closed-state text', 'insightx-form' ); ?></td></tr>
+                            <tr><td>Consent</td><td><?php esc_html_e( 'One checkbox; its label is the statement to accept', 'insightx-form' ); ?></td></tr>
+                            <tr><td>Stay anonymous</td><td><?php esc_html_e( 'One checkbox. When ticked, the fields listed in Options (field names, comma-separated) may stay empty and the IP address is not stored', 'insightx-form' ); ?></td></tr>
                             <tr><td>Heading</td><td><?php esc_html_e( 'Group heading (not submitted)', 'insightx-form' ); ?></td></tr>
                         </table>
                         <div class="tip-box"><?php esc_html_e( '💡 Drag the ☰ icon to reorder fields. Set Width to 50% to place two fields side by side', 'insightx-form' ); ?></div>

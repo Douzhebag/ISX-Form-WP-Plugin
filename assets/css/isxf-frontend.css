@@ -1,3 +1,8 @@
+/* Theming: a site can restyle every form by setting these custom properties on
+   .isxf-form-container (each falls back to the default shown where it is used):
+   --isxf-row-gap, --isxf-col-gap, --isxf-section-gap (extra space around headings
+   and single checkboxes), --isxf-heading-*, --isxf-label-*, --isxf-field-*,
+   --isxf-placeholder, --isxf-accent, --isxf-error, --isxf-hint, --isxf-btn-*. */
 .isxf-form-container {
   margin: 0 auto;
   font-family: inherit;
@@ -7,7 +12,7 @@
 .isxf-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px 24px;
+  gap: var(--isxf-row-gap, 20px) var(--isxf-col-gap, 24px);
 }
 
 .isxf-col-100 {
@@ -25,10 +30,11 @@
 }
 
 .isxf-form-heading {
-  margin: 32px 0 8px 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: #111827;
+  margin: var(--isxf-section-gap, 32px) 0 var(--isxf-section-gap, 8px) 0;
+  font-size: var(--isxf-heading-size, 18px);
+  line-height: var(--isxf-heading-line-height, normal);
+  font-weight: var(--isxf-heading-weight, 700);
+  color: var(--isxf-heading-color, #111827);
 }
 
 .isxf-col-100:first-child .isxf-form-heading {
@@ -42,14 +48,15 @@
 
 .isxf-form-container label.isxf-field-label {
   display: block;
-  margin-bottom: 6px;
-  font-weight: 600;
+  margin-bottom: var(--isxf-label-gap, 6px);
+  font-weight: var(--isxf-label-weight, 600);
   font-size: 14px;
-  color: #1f2937;
+  line-height: var(--isxf-label-line-height, inherit);
+  color: var(--isxf-label-color, #1f2937);
 }
 
 .isxf-req-mark {
-  color: #ef4444;
+  color: var(--isxf-error, #ef4444);
   font-weight: bold;
   margin-left: 2px;
 }
@@ -65,11 +72,12 @@
 
 .isxf-form-container legend.isxf-field-label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--isxf-label-gap, 6px);
   padding: 0;
-  font-weight: 600;
+  font-weight: var(--isxf-label-weight, 600);
   font-size: 14px;
-  color: #1f2937;
+  line-height: var(--isxf-label-line-height, inherit);
+  color: var(--isxf-label-color, #1f2937);
 }
 
 /* Inline per-field error message (filled by JS, linked via
@@ -78,7 +86,7 @@
   margin: 6px 0 0;
   font-size: 13px;
   font-weight: 500;
-  color: #ef4444;
+  color: var(--isxf-error, #ef4444);
 }
 
 .isxf-field-error[hidden],
@@ -88,8 +96,9 @@
 
 .isxf-form-container .isxf-field-has-error input:not([type="radio"]):not([type="checkbox"]),
 .isxf-form-container .isxf-field-has-error select,
-.isxf-form-container .isxf-field-has-error textarea {
-  border-color: #ef4444;
+.isxf-form-container .isxf-field-has-error textarea,
+.isxf-form-container .isxf-field-has-error .isxf-file {
+  border-color: var(--isxf-error, #ef4444);
 }
 
 .isxf-form-container .isxf-field-has-error input:focus,
@@ -104,7 +113,7 @@
 .isxf-submit-hint {
   margin: 16px 0 0;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--isxf-hint, #6b7280);
   text-align: center;
 }
 
@@ -138,35 +147,146 @@
 .isxf-form-container select,
 .isxf-form-container textarea {
   width: 100%;
-  padding: 10px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  min-height: var(--isxf-field-height, 0);
+  padding: var(--isxf-field-padding, 10px 14px);
+  border: 1px solid var(--isxf-field-border, #d1d5db);
+  border-radius: var(--isxf-field-radius, 6px);
   box-sizing: border-box;
   transition: all 0.2s ease;
-  background: #fff;
-  font-size: 15px;
-  color: #374151;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: var(--isxf-field-font-size, 15px);
+  color: var(--isxf-field-color, #374151);
   box-shadow: none;
+}
+
+.isxf-form-container textarea {
+  display: block;
+  min-height: var(--isxf-textarea-height, 0);
+}
+
+.isxf-form-container select {
+  appearance: none;
+  padding-right: 40px;
+  background: #fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="%236b7280" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>') no-repeat right 14px center;
+}
+
+/* Nothing picked yet: show the first option like a placeholder. */
+.isxf-form-container select:has(option[value=""]:checked) {
+  color: var(--isxf-placeholder, #9ca3af);
+}
+
+.isxf-form-container select option {
+  color: var(--isxf-field-color, #374151);
+}
+
+.isxf-char-count {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: right;
+  color: var(--isxf-hint, #6b7280);
+}
+
+/* Consent / anonymous: one checkbox with its text beside it. */
+.isxf-field-wrapper[data-type="consent"],
+.isxf-field-wrapper[data-type="anonymous"] {
+  margin-top: var(--isxf-section-gap, 0);
+}
+
+.isxf-single-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.isxf-single-check .isxf-field-label {
+  font-size: 14px;
+  font-weight: var(--isxf-label-weight, 500);
+  line-height: var(--isxf-label-line-height, inherit);
+  color: var(--isxf-label-color, #1f2937);
+}
+
+.isxf-form-container .isxf-single-check input {
+  -webkit-appearance: checkbox;
+  appearance: auto;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0 0 0 4px;
+  accent-color: var(--isxf-accent, #2563eb);
+}
+
+/* File picker: our button and file name, with the real input stretched invisibly on top. */
+.isxf-file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--isxf-file-padding, 10px 14px);
+  border: 1px solid var(--isxf-field-border, #d1d5db);
+  border-radius: var(--isxf-field-radius, 6px);
+  background: #fff;
+}
+
+.isxf-file-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--isxf-field-radius, 6px);
+  background: var(--isxf-btn-bg, #0f172a);
+  color: var(--isxf-btn-color, #fff);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.isxf-file-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--isxf-hint, #6b7280);
+}
+
+.isxf-form-container .isxf-file input[type="file"] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.isxf-file:focus-within {
+  border-color: var(--isxf-accent, #60a5fa);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--isxf-accent, #60a5fa) 25%, transparent);
 }
 
 .isxf-form-container input::placeholder,
 .isxf-form-container textarea::placeholder {
-  color: #9ca3af;
+  opacity: 1;
+  color: var(--isxf-placeholder, #9ca3af);
   font-weight: 400;
 }
 
 .isxf-form-container input:focus,
 .isxf-form-container select:focus,
 .isxf-form-container textarea:focus {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+  border-color: var(--isxf-accent, #60a5fa);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--isxf-accent, #60a5fa) 15%, transparent);
   outline: none;
 }
 
 .isxf-file-hint {
-  margin: 6px 0 0;
-  font-size: 13px;
-  color: #6b7280;
+  margin: var(--isxf-label-gap, 6px) 0 0;
+  font-size: var(--isxf-hint-size, 13px);
+  color: var(--isxf-hint, #6b7280);
 }
 
 /* Multiselect: <details> dropdown with a vertical checkbox list. */
@@ -277,10 +397,10 @@
   border-radius: var(--isxf-btn-radius, 6px);
   cursor: pointer;
   font-size: var(--isxf-btn-font-size, 16px);
-  font-weight: 600;
+  font-weight: var(--isxf-btn-weight, 600);
   width: 100%;
   transition: background 0.3s;
-  margin-top: 30px;
+  margin-top: var(--isxf-btn-margin, 30px);
 }
 
 /* 'form' in the selector lifts specificity past page-builder hover rules
@@ -292,9 +412,10 @@
 }
 
 .isxf-form-container .isxf-submit-btn:disabled {
-  background: var(--isxf-btn-bg, #9ca3af) !important;
+  background: var(--isxf-btn-disabled-bg, var(--isxf-btn-bg, #9ca3af)) !important;
+  color: var(--isxf-btn-disabled-color, var(--isxf-btn-color, #fff));
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--isxf-btn-disabled-opacity, 0.55);
 }
 
 .isxf-toast-container {
