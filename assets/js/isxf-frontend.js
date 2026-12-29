@@ -132,23 +132,27 @@ document.addEventListener('DOMContentLoaded', function () {
             form.addEventListener('reset', () => setTimeout(update));
         });
 
-        // --- Anonymous: the listed fields stop being required --------------
+        // --- Anonymous: the listed fields are hidden and not sent -----------
 
-        form.querySelectorAll('input[data-optional]').forEach(checkbox => {
-            const wrappers = checkbox.dataset.optional.split(' ')
+        form.querySelectorAll('input[data-hides]').forEach(checkbox => {
+            const wrappers = checkbox.dataset.hides.split(' ')
                 .map(name => name && form.querySelector('[name="' + name + '"], [name="' + name + '[]"]'))
                 .map(field => field && field.closest('.isxf-field-wrapper'))
-                .filter(wrapper => wrapper && wrapper.dataset.required === 'yes');
-            const update = () => wrappers.forEach(wrapper => {
-                wrapper.dataset.required = checkbox.checked ? 'no' : 'yes';
-                wrapper.querySelectorAll('input, select, textarea').forEach(field => {
-                    field.setAttribute('aria-required', String(!checkbox.checked));
+                .filter(Boolean);
+            const required = wrappers.filter(wrapper => wrapper.dataset.required === 'yes');
+            const update = () => {
+                wrappers.forEach(wrapper => {
+                    wrapper.hidden = checkbox.checked;
+                    // Disabled fields are left out of the submission but keep what was typed.
+                    wrapper.querySelectorAll('input, select, textarea').forEach(field => { field.disabled = checkbox.checked; });
+                    if (checkbox.checked) clearFieldError(wrapper);
                 });
-                if (checkbox.checked) clearFieldError(wrapper);
-            });
+                required.forEach(wrapper => { wrapper.dataset.required = checkbox.checked ? 'no' : 'yes'; });
+            };
             // On the checkbox itself, so it runs before the form-level listeners below.
             checkbox.addEventListener('change', update);
             form.addEventListener('reset', () => setTimeout(() => { update(); validateFormState(); }));
+            update(); // the browser may restore a ticked box
         });
 
         // --- Inline field errors (Phase 2.6) -------------------------------
@@ -250,7 +254,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             });
 
-            form.querySelectorAll('input[type="email"]').forEach(input => {
+            form.querySelectorAll('input[type="email"]:enabled').forEach(input => {
                 const wrapper = input.closest('.isxf-field-wrapper');
                 if (!validateEmailField(input) && !firstInvalid) {
                     firstInvalid = wrapper;
@@ -258,7 +262,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             let uploadSize = 0;
-            form.querySelectorAll('input[type="file"]').forEach(input => {
+            form.querySelectorAll('input[type="file"]:enabled').forEach(input => {
                 if (input.files.length) uploadSize += input.files[0].size;
                 if (uploadSize > isxf_env.max_upload && !firstInvalid) {
                     firstInvalid = input.closest('.isxf-field-wrapper');

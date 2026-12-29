@@ -104,19 +104,22 @@ class SubmissionController extends AbstractAjaxController {
             return new \WP_Error( 'isxf_rejected', __( 'Form data not found.', 'insightx-form' ) );
         }
 
-        // A ticked "anonymous" field makes the fields it lists optional and keeps the IP out of the record.
+        // A ticked "anonymous" field drops the fields it lists and keeps the IP out of the record.
         $anonymous = false;
-        $optional  = [];
+        $hidden    = [];
         foreach ( $fields as $field ) {
             if ( $field['type'] === 'anonymous' && ! empty( $_POST[ $field['name'] ] ) ) {
                 $anonymous = true;
-                $optional  = array_merge( $optional, Frontend::optional_when_anonymous( $field ) );
+                $hidden    = array_merge( $hidden, Frontend::hidden_when_anonymous( $field ) );
             }
         }
 
         foreach ( $fields as $field ) {
             if ( $field['type'] === 'heading' ) continue;
-            if ( in_array( $field['name'], $optional, true ) ) $field['required'] = 'no';
+            if ( in_array( $field['name'], $hidden, true ) ) {
+                $entry_data[ $field['label'] ] = ''; // Whatever was sent, an anonymous entry must not hold it.
+                continue;
+            }
 
             if ( $field['type'] === 'file' ) {
                 $upload = Files::check( $field );
@@ -177,6 +180,8 @@ class SubmissionController extends AbstractAjaxController {
         $customer_sent = false;
         $admin_sent = false;
         $error_message = '';
+        $this->mail_errors = [];
+        $this->mail_error_details = [];
 
         if ( ! empty( $customer_email ) && is_email( $customer_email ) ) {
             $email_type = get_post_meta( $form_id, '_isxf_form_email_type', true );

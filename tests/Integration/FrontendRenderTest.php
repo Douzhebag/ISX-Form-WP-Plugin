@@ -237,7 +237,7 @@ class FrontendRenderTest extends WP_UnitTestCase {
         $this->assertStringContainsString( '0/800', $html );
         $this->assertStringContainsString( 'data-range="past"', $html );
         $this->assertStringContainsString( 'data-range="future"', $html );
-        $this->assertStringContainsString( 'data-optional="full_name phone"', $html );
+        $this->assertStringContainsString( 'data-hides="full_name phone"', $html );
         $this->assertStringContainsString( 'I certify &lt;b&gt;this&lt;/b&gt;', $html );
         $this->assertSame( 0, substr_count( $this->html, 'maxlength' ), 'No limit unless the Options column sets one' );
     }

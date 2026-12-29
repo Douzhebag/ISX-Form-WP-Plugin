@@ -242,16 +242,16 @@ class SubmissionTest extends WP_Ajax_UnitTestCase {
                 [ 'type' => 'text', 'name' => 'full_name', 'label' => 'ชื่อ', 'required' => 'yes' ],
                 [ 'type' => 'tel', 'name' => 'phone', 'label' => 'เบอร์โทร', 'required' => 'yes' ],
                 [ 'type' => 'email', 'name' => 'email', 'label' => 'อีเมล', 'required' => 'no' ],
-                [ 'type' => 'anonymous', 'name' => 'anonymous', 'label' => 'ไม่ประสงค์เปิดเผยตัวตน', 'required' => 'no', 'options' => 'full_name, phone' ],
+                [ 'type' => 'anonymous', 'name' => 'anonymous', 'label' => 'ไม่ประสงค์เปิดเผยตัวตน', 'required' => 'no', 'options' => 'full_name, phone, email' ],
                 [ 'type' => 'textarea', 'name' => 'message', 'label' => 'รายละเอียด', 'required' => 'yes', 'options' => '10' ],
                 [ 'type' => 'consent', 'name' => 'certify', 'label' => 'ขอรับรอง', 'required' => 'yes' ],
             ]
         );
     }
 
-    public function test_anonymous_makes_listed_fields_optional_and_drops_the_ip(): void {
+    public function test_anonymous_drops_the_listed_fields_and_the_ip(): void {
         $this->use_complaint_fields();
-        $this->post_valid_submission( [ 'full_name' => '', 'phone' => '', 'message' => 'ทดสอบ', 'anonymous' => '1', 'certify' => '1' ] );
+        $this->post_valid_submission( [ 'full_name' => 'สมชาย', 'phone' => '', 'email' => 'a@b.co', 'message' => 'ทดสอบ', 'anonymous' => '1', 'certify' => '1' ] );
 
         $response = $this->handle_ajax();
 
@@ -260,7 +260,8 @@ class SubmissionTest extends WP_Ajax_UnitTestCase {
         $row = $wpdb->get_row( "SELECT * FROM {$wpdb->prefix}isxf_form_entries ORDER BY id DESC LIMIT 1", ARRAY_A );
         $this->assertSame( '', $row['user_ip'], 'The IP of an anonymous sender must not be stored' );
         $data = json_decode( $row['entry_data'], true );
-        $this->assertSame( '', $data['ชื่อ'] );
+        $this->assertSame( '', $data['ชื่อ'], 'A listed field must not be stored even when it was sent' );
+        $this->assertSame( '', $data['อีเมล'] );
         $this->assertSame( 'ใช่', $data['ไม่ประสงค์เปิดเผยตัวตน'] );
         // The rate limit still applies to the sender.
         $this->assertNotFalse( get_transient( 'isxf_limit_' . md5( '127.0.0.1' ) ) );

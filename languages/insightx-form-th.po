@@ -2146,8 +2146,8 @@ msgid "past or any (empty = from today)"
 msgstr "past หรือ any (เว้นว่าง = ตั้งแต่วันนี้)"
 
 #: src/Admin.php:132
-msgid "Fields it makes optional, e.g. first_name,phone"
-msgstr "ฟิลด์ที่เว้นว่างได้ เช่น first_name,phone"
+msgid "Fields it hides, e.g. first_name,phone"
+msgstr "ฟิลด์ที่จะซ่อน เช่น first_name,phone"
 
 #: templates/frontend/fields/file.php:13
 msgid "Choose file"
@@ -2180,5 +2180,5 @@ msgid "One checkbox; its label is the statement to accept"
 msgstr "checkbox เดียว ใช้ชื่อฟิลด์เป็นข้อความที่ให้ยอมรับ"
 
 #: templates/admin/docs-page.php:64
-msgid "One checkbox. When ticked, the fields listed in Options (field names, comma-separated) may stay empty and the IP address is not stored"
-msgstr "checkbox เดียว ติ๊กแล้วฟิลด์ที่ระบุในช่องตัวเลือก (Field Name คั่นด้วย comma) เว้นว่างได้ และไม่บันทึก IP"
+msgid "One checkbox. When ticked, the fields listed in Options (field names, comma-separated) are hidden and not sent, and the IP address is not stored"
+msgstr "checkbox เดียว ติ๊กแล้วฟิลด์ที่ระบุในช่องตัวเลือก (Field Name คั่นด้วย comma) จะถูกซ่อนและไม่ส่งข้อมูล และไม่บันทึก IP"

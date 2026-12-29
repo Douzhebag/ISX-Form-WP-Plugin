@@ -146,12 +146,12 @@ class Frontend {
     }
 
     /**
-     * Names of the fields an "anonymous" field makes optional: its Options column.
+     * Names of the fields an "anonymous" field hides: its Options column.
      *
      * @param array $field Field definition.
      * @return string[]
      */
-    public static function optional_when_anonymous( $field ) {
+    public static function hidden_when_anonymous( $field ) {
         return array_values( array_filter( array_map( 'sanitize_key', explode( ',', $field['options'] ?? '' ) ), 'strlen' ) );
     }
 

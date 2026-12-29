@@ -41,6 +41,10 @@
   margin-top: 0;
 }
 
+.isxf-field-wrapper[hidden] {
+  display: none;
+}
+
 .isxf-field-wrapper {
   position: relative;
   box-sizing: border-box;

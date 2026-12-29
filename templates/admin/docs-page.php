@@ -61,7 +61,7 @@
                             <tr><td>Select / Radio / Checkbox</td><td><?php esc_html_e( 'Options — enter them separated by commas, e.g.', 'insightx-form' ); ?> <code>ห้อง A, ห้อง B</code></td></tr>
                             <tr><td>Dropdown + Checkbox</td><td><?php esc_html_e( 'Dropdown that opens a checkbox list (choose multiple). Options are comma-separated like Select; Placeholder sets the closed-state text', 'insightx-form' ); ?></td></tr>
                             <tr><td>Consent</td><td><?php esc_html_e( 'One checkbox; its label is the statement to accept', 'insightx-form' ); ?></td></tr>
-                            <tr><td>Stay anonymous</td><td><?php esc_html_e( 'One checkbox. When ticked, the fields listed in Options (field names, comma-separated) may stay empty and the IP address is not stored', 'insightx-form' ); ?></td></tr>
+                            <tr><td>Stay anonymous</td><td><?php esc_html_e( 'One checkbox. When ticked, the fields listed in Options (field names, comma-separated) are hidden and not sent, and the IP address is not stored', 'insightx-form' ); ?></td></tr>
                             <tr><td>Heading</td><td><?php esc_html_e( 'Group heading (not submitted)', 'insightx-form' ); ?></td></tr>
                         </table>
                         <div class="tip-box"><?php esc_html_e( '💡 Drag the ☰ icon to reorder fields. Set Width to 50% to place two fields side by side', 'insightx-form' ); ?></div>

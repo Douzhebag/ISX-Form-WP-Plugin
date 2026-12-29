@@ -2137,7 +2137,7 @@ msgid "past or any (empty = from today)"
 msgstr ""
 
 #: src/Admin.php:132
-msgid "Fields it makes optional, e.g. first_name,phone"
+msgid "Fields it hides, e.g. first_name,phone"
 msgstr ""
 
 #: templates/frontend/fields/file.php:13
@@ -2171,5 +2171,5 @@ msgid "One checkbox; its label is the statement to accept"
 msgstr ""
 
 #: templates/admin/docs-page.php:64
-msgid "One checkbox. When ticked, the fields listed in Options (field names, comma-separated) may stay empty and the IP address is not stored"
+msgid "One checkbox. When ticked, the fields listed in Options (field names, comma-separated) are hidden and not sent, and the IP address is not stored"
 msgstr ""

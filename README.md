@@ -103,7 +103,7 @@ wp-content/plugins/insightx-form/advanced-secure-form.php
 | Dropdown + Checkbox | กดแล้วกางเป็นรายการ checkbox เลือกได้หลายข้อ (ใช้ Placeholder เป็นข้อความตอนยังไม่เลือก) |
 | File upload    | แนบไฟล์ 1 ไฟล์ ใส่ชนิดที่รับในช่องตัวเลือก เช่น `pdf, jpg` (เว้นว่าง = pdf, jpg, jpeg, png) ไฟล์แนบไปกับอีเมลแจ้งเตือนผู้ดูแล |
 | Consent        | checkbox เดียว ใช้ชื่อฟิลด์เป็นข้อความที่ให้ยอมรับ เช่น คำรับรองว่าข้อมูลเป็นความจริง |
-| Stay anonymous | checkbox เดียว ติ๊กแล้วฟิลด์ที่ระบุในช่องตัวเลือก (Field Name คั่นด้วย comma) เว้นว่างได้ และไม่บันทึก IP ของผู้กรอก |
+| Stay anonymous | checkbox เดียว ติ๊กแล้วฟิลด์ที่ระบุในช่องตัวเลือก (Field Name คั่นด้วย comma) จะถูกซ่อนและไม่ส่งข้อมูล และไม่บันทึก IP ของผู้กรอก |
 | Heading        | หัวข้อแบ่งกลุ่มฟิลด์ (ไม่ส่งข้อมูล ไม่นับเป็น field ที่ต้องกรอก)                                                       |
 
 4. สำหรับ Select / Radio / Checkbox / Dropdown + Checkbox ให้กรอกตัวเลือกคั่นด้วยลูกน้ำ `,`
