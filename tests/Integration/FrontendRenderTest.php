@@ -85,7 +85,7 @@ class FrontendRenderTest extends WP_UnitTestCase {
     }
 
     public function test_no_native_required_attribute_and_form_is_novalidate(): void {
-        $this->assertStringContainsString( '<form class="advanced-contact-form" method="POST" novalidate>', $this->html );
+        $this->assertStringContainsString( '<form class="advanced-contact-form" method="POST" enctype="multipart/form-data" novalidate>', $this->html );
         $this->assertDoesNotMatchRegularExpression( '/<input[^>]*\srequired(\s|=|>)/', $this->html, 'Native required would trigger browser popups that fight the JS flow' );
     }
 

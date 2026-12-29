@@ -223,9 +223,13 @@ class EntryRepositoryTest extends TestCase {
 
     public function test_delete_bulk_sql_shape(): void {
         $this->repo->delete_bulk( [ 1, 2, 3 ] );
+        // The stored files are read first, so they can be removed with their entries.
         $this->assertSame(
-            'DELETE FROM wp_isxf_form_entries WHERE id IN (1,2,3)',
-            $this->wpdb->queries[0]
+            [
+                'SELECT entry_files FROM wp_isxf_form_entries WHERE entry_files IS NOT NULL AND id IN (1,2,3)',
+                'DELETE FROM wp_isxf_form_entries WHERE id IN (1,2,3)',
+            ],
+            $this->wpdb->queries
         );
     }
 
