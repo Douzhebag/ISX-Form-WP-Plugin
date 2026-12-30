@@ -8,6 +8,10 @@
     // === Form builder: submit-button color picker (wp-color-picker, jQuery) ===
     if ( window.jQuery && jQuery.fn.wpColorPicker ) {
         jQuery( '.isxf-color-picker' ).wpColorPicker();
+        // Email accent: the swatches are the ready-made color sets.
+        jQuery( '#isxf-email-color' ).wpColorPicker( {
+            palettes: [ '#006b45', '#0079ff', '#1e3a5f', '#6d28d9', '#b91c1c', '#c2410c' ]
+        } );
     }
 
     // === Settings Page: Captcha service toggle ===
@@ -428,6 +432,7 @@
                     fd.append('nonce', isxf_admin_env.email_tools_nonce);
                     fd.append('template', emailSelect.value);
                     fd.append('form_id', formIdInput ? formIdInput.value : '0');
+                    fd.append('color', $('#isxf-email-color').val() || '');
                     if (emailSelect.value === 'custom') {
                         fd.append('subject', $('input[name="isxf_form_email_subject"]').val() || '');
                         fd.append('body', $('textarea[name="isxf_form_email_body"]').val() || '');

@@ -9,6 +9,7 @@
  * @var string $site_name    Site name (get_bloginfo('name')).
  * @var string $form_title   Form post title.
  * @var string $header_style Shared email <style> block.
+ * @var array  $colors       Email colors: accent, soft, text, on_accent.
  */
 ?>
 <?php
@@ -18,4 +19,5 @@ echo \ISXF\Template::get( 'emails/layout', [
     'icon'         => 'check',
     'content'      => $content, // kses'd custom body with merge tags resolved (escaped values)
     'header_style' => $header_style,
+    'colors'       => $colors,
 ] );

@@ -3,6 +3,7 @@
 namespace ISXF\Ajax;
 
 use ISXF\Crypto;
+use ISXF\Frontend;
 use ISXF\OAuth;
 use ISXF\OAuthTokenProvider;
 use ISXF\Template;
@@ -130,28 +131,56 @@ abstract class AbstractAjaxController {
         </style>";
     }
 
-    protected function get_hotel_booking_email_template( $entry_data ) {
+    /**
+     * Colors of an email, all derived from the form's one accent color.
+     *
+     * @param string $hex Accent (hex); '' or invalid = the default blue.
+     * @return array{accent: string, soft: string, text: string, on_accent: string}
+     */
+    protected function email_colors( $hex ) {
+        $accent = sanitize_hex_color( (string) $hex ) ?: '#0079ff';
+
+        // WCAG contrast against white; a pale accent gets dark text instead.
+        $linear = array_map( function ( $c ) {
+            $c /= 255;
+            return $c <= 0.04045 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 );
+        }, Frontend::hex_to_rgb( $accent ) );
+        $luminance = 0.2126 * $linear[0] + 0.7152 * $linear[1] + 0.0722 * $linear[2];
+        $readable  = 1.05 / ( $luminance + 0.05 ) >= 3;
+
+        return [
+            'accent'    => $accent,
+            'soft'      => Frontend::mix_white( $accent, 0.9 ),
+            'text'      => $readable ? $accent : '#0f172a',
+            'on_accent' => $readable ? '#ffffff' : '#0f172a',
+        ];
+    }
+
+    protected function get_hotel_booking_email_template( $entry_data, $color = '' ) {
         return Template::get( 'emails/booking', [
             'entry_data'   => $entry_data,
             'site_name'    => get_bloginfo( 'name' ),
             'header_style' => $this->get_email_header_style(),
+            'colors'       => $this->email_colors( $color ),
         ] );
     }
 
-    protected function get_general_inquiry_email_template( $entry_data ) {
+    protected function get_general_inquiry_email_template( $entry_data, $color = '' ) {
         return Template::get( 'emails/inquiry', [
             'entry_data'   => $entry_data,
             'site_name'    => get_bloginfo( 'name' ),
             'header_style' => $this->get_email_header_style(),
+            'colors'       => $this->email_colors( $color ),
         ] );
     }
 
-    protected function get_admin_notification_template( $entry_data, $form_title, $user_ip ) {
+    protected function get_admin_notification_template( $entry_data, $form_title, $user_ip, $color = '' ) {
         return Template::get( 'emails/admin-notification', [
             'entry_data' => $entry_data,
             'site_name'  => get_bloginfo( 'name' ),
             'form_title' => $form_title,
             'user_ip'    => $user_ip,
+            'colors'     => $this->email_colors( $color ),
         ] );
     }
 
@@ -193,7 +222,7 @@ abstract class AbstractAjaxController {
     /**
      * Wrap custom email content in the standard email layout.
      */
-    protected function wrap_in_email_layout( $content, $form_id ) {
+    protected function wrap_in_email_layout( $content, $form_id, $color = '' ) {
         $site_name = get_bloginfo( 'name' );
         $form_title = get_the_title( $form_id );
         // Convert newlines to <br> for plain text content
@@ -203,6 +232,7 @@ abstract class AbstractAjaxController {
             'site_name'    => $site_name,
             'form_title'   => $form_title,
             'header_style' => $this->get_email_header_style(),
+            'colors'       => $this->email_colors( $color ),
         ] );
     }
 

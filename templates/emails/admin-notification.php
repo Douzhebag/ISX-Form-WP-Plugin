@@ -9,6 +9,7 @@
  * @var string $site_name  Site name (get_bloginfo('name')).
  * @var string $form_title Form post title.
  * @var string $user_ip    Submitter IP address.
+ * @var array  $colors     Email colors: accent, soft, text, on_accent.
  */
 ?>
 <?php
@@ -35,6 +36,7 @@ echo \ISXF\Template::get( 'emails/layout', [
     'title'       => sprintf( __( 'New Submission: %s', 'insightx-form' ), $form_title ),
     'icon'        => 'bell',
     'content'     => ob_get_clean(),
+    'colors'      => $colors,
     'cta'         => [
         'url'   => admin_url( 'edit.php?post_type=isxf_form&page=isxf-entries' ),
         'label' => __( 'Log in to manage submissions', 'insightx-form' ),

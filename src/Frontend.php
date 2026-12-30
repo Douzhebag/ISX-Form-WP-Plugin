@@ -123,7 +123,7 @@ class Frontend {
 
         $vars = [];
         if ( $bg )    $vars[] = '--isxf-btn-bg:' . $bg;
-        if ( $bg )    $vars[] = '--isxf-btn-bg-hover:' . ( $hover ?: self::hover_shade( $bg ) );
+        if ( $bg )    $vars[] = '--isxf-btn-bg-hover:' . ( $hover ?: self::mix_white( $bg ) );
         if ( $text )  $vars[] = '--isxf-btn-color:' . $text;
         if ( $px( '_isxf_form_button_radius' ) )    $vars[] = '--isxf-btn-radius:' . $px( '_isxf_form_button_radius' );
         if ( $px( '_isxf_form_button_font_size' ) ) $vars[] = '--isxf-btn-font-size:' . $px( '_isxf_form_button_font_size' );
@@ -173,14 +173,31 @@ class Frontend {
     }
 
     /**
-     * Hover shade = the base color mixed 15% toward white (deterministic).
+     * [ r, g, b ] (0-255) of a #rgb or #rrggbb color.
+     *
+     * @param string $hex Color from sanitize_hex_color().
+     * @return int[]
      */
-    private static function hover_shade( $hex ) {
-        $rgb = array_map( 'hexdec', str_split( ltrim( $hex, '#' ), 2 ) );
-        $hover = '#';
-        foreach ( $rgb as $c ) {
-            $hover .= str_pad( dechex( min( 255, (int) round( $c + ( 255 - $c ) * 0.15 ) ) ), 2, '0', STR_PAD_LEFT );
+    public static function hex_to_rgb( $hex ) {
+        $hex = ltrim( $hex, '#' );
+        if ( strlen( $hex ) === 3 ) {
+            $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
         }
-        return $hover;
+        return array_map( 'hexdec', str_split( $hex, 2 ) );
+    }
+
+    /**
+     * A color mixed toward white: 0.15 = button hover shade, 0.9 = soft email background.
+     *
+     * @param string $hex    Color from sanitize_hex_color().
+     * @param float  $amount Share of white, 0-1.
+     * @return string
+     */
+    public static function mix_white( $hex, $amount = 0.15 ) {
+        $mixed = '#';
+        foreach ( self::hex_to_rgb( $hex ) as $c ) {
+            $mixed .= str_pad( dechex( min( 255, (int) round( $c + ( 255 - $c ) * $amount ) ) ), 2, '0', STR_PAD_LEFT );
+        }
+        return $mixed;
     }
 }

@@ -15,6 +15,7 @@
  * @var array  $cta         Optional [ 'url' => ..., 'label' => ... ] button.
  * @var string $footer_note Optional plain-text line in the footer.
  * @var string $header_style Shared <style> block (classes used by custom bodies).
+ * @var array  $colors       Email colors: accent, soft, text, on_accent.
  */
 $subtitle    = isset( $subtitle ) ? $subtitle : '';
 $cta         = isset( $cta ) && is_array( $cta ) ? $cta : [];
@@ -36,19 +37,19 @@ $font        = "'Noto Sans Thai', 'Sarabun', 'Prompt', 'Helvetica Neue', Helveti
         <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
             <tr>
                 <td align="center">
-                    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation" style="max-width:560px; background-color:#ffffff; border-top:4px solid #0079ff; border-radius:8px; box-shadow:0 4px 12px rgba(15, 23, 42, 0.08); overflow:hidden;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation" style="max-width:560px; background-color:#ffffff; border-top:4px solid <?php echo esc_attr( $colors['accent'] ); ?>; border-radius:8px; box-shadow:0 4px 12px rgba(15, 23, 42, 0.08); overflow:hidden;">
                         <tr>
                             <td style="padding:40px 30px 32px; font-family:<?php echo esc_attr( $font ); ?>;">
 
                                 <table border="0" cellpadding="0" cellspacing="0" align="center" role="presentation" style="margin:0 auto 22px;">
                                     <tr>
-                                        <td align="center" valign="middle" width="56" height="56" bgcolor="#e6f2ff" style="width:56px; height:56px; border-radius:50%; background-color:#e6f2ff; color:#0079ff; font-size:28px; font-weight:bold; line-height:56px; text-align:center;"><?php echo $icon_char; ?></td>
+                                        <td align="center" valign="middle" width="56" height="56" bgcolor="<?php echo esc_attr( $colors['soft'] ); ?>" style="width:56px; height:56px; border-radius:50%; background-color:<?php echo esc_attr( $colors['soft'] ); ?>; color:<?php echo esc_attr( $colors['text'] ); ?>; font-size:28px; font-weight:bold; line-height:56px; text-align:center;"><?php echo $icon_char; ?></td>
                                     </tr>
                                 </table>
 
                                 <h1 style="margin:0 0 <?php echo $subtitle !== '' ? 12 : 26; ?>px; color:#0f172a; font-size:28px; font-weight:700; line-height:1.35; text-align:center;"><?php echo esc_html( $title ); ?></h1>
                                 <?php if ( $subtitle !== '' ) : ?>
-                                    <p style="margin:0 0 26px; color:#0079ff; font-size:15px; font-weight:700; text-align:center;"><?php echo esc_html( $subtitle ); ?></p>
+                                    <p style="margin:0 0 26px; color:<?php echo esc_attr( $colors['text'] ); ?>; font-size:15px; font-weight:700; text-align:center;"><?php echo esc_html( $subtitle ); ?></p>
                                 <?php endif; ?>
 
                                 <div style="color:#5a6881; font-size:15px; line-height:1.6; text-align:left;">
@@ -58,8 +59,8 @@ $font        = "'Noto Sans Thai', 'Sarabun', 'Prompt', 'Helvetica Neue', Helveti
                                 <?php if ( ! empty( $cta['url'] ) ) : ?>
                                     <table border="0" cellpadding="0" cellspacing="0" align="center" role="presentation" style="margin:30px auto 0;">
                                         <tr>
-                                            <td align="center" bgcolor="#0079ff" style="border-radius:8px; background-color:#0079ff;">
-                                                <a href="<?php echo esc_url( $cta['url'] ); ?>" target="_blank" style="display:inline-block; padding:12px 32px; color:#ffffff; font-size:16px; font-weight:700; text-decoration:none; letter-spacing:0.3px;"><?php echo esc_html( $cta['label'] ); ?></a>
+                                            <td align="center" bgcolor="<?php echo esc_attr( $colors['accent'] ); ?>" style="border-radius:8px; background-color:<?php echo esc_attr( $colors['accent'] ); ?>;">
+                                                <a href="<?php echo esc_url( $cta['url'] ); ?>" target="_blank" style="display:inline-block; padding:12px 32px; color:<?php echo esc_attr( $colors['on_accent'] ); ?>; font-size:16px; font-weight:700; text-decoration:none; letter-spacing:0.3px;"><?php echo esc_html( $cta['label'] ); ?></a>
                                             </td>
                                         </tr>
                                     </table>

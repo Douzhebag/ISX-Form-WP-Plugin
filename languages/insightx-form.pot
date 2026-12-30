@@ -966,6 +966,14 @@ msgstr ""
 msgid "Select the email content format to send back to the customer when this form is submitted"
 msgstr ""
 
+#: templates/admin/builder-meta-box.php
+msgid "Email color"
+msgstr ""
+
+#: templates/admin/builder-meta-box.php
+msgid "Pick a preset or any color. Used in the customer reply and the admin notification of this form. Leave empty for the default blue."
+msgstr ""
+
 #: templates/admin/builder-meta-box.php:75
 msgid "👁️ Preview"
 msgstr ""

@@ -8,6 +8,7 @@
  * @var array  $entry_data   Submitted field label => value pairs.
  * @var string $site_name    Site name (get_bloginfo('name')).
  * @var string $header_style Shared email <style> block.
+ * @var array  $colors       Email colors: accent, soft, text, on_accent.
  * @var bool   $body_only    When true, render only the inner (editable) body
  *                           markup with merge tags ({all_fields}) instead of
  *                           the full HTML document — used by the form builder's
@@ -39,6 +40,7 @@ echo \ISXF\Template::get( 'emails/layout', [
     'icon'         => 'check',
     'content'      => ob_get_clean(),
     'header_style' => $header_style,
+    'colors'       => $colors,
 ] );
 ?>
 <?php endif; ?>

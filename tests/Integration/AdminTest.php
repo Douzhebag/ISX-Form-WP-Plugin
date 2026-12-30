@@ -105,6 +105,14 @@ class AdminTest extends WP_UnitTestCase {
         $this->assertSame( '#abc', get_post_meta( $this->form_id, '_isxf_form_button_hover_color', true ) );
     }
 
+    public function test_email_color_accepts_hex_only(): void {
+        $this->save_form( [ 'isxf_form_email_color' => '#006b45' ] );
+        $this->assertSame( '#006b45', get_post_meta( $this->form_id, '_isxf_form_email_color', true ) );
+
+        $this->save_form( [ 'isxf_form_email_color' => 'red;background:url(x)' ] );
+        $this->assertSame( '', get_post_meta( $this->form_id, '_isxf_form_email_color', true ) );
+    }
+
     public function test_radius_and_font_size_are_clamped(): void {
         $this->save_form( [ 'isxf_form_button_radius' => '12', 'isxf_form_button_font_size' => '500' ] );
 

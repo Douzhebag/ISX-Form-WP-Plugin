@@ -396,6 +396,7 @@ class Admin {
             $btn_custom_css  = get_post_meta( $post->ID, '_isxf_form_button_css', true );
             $btn_label       = get_post_meta( $post->ID, '_isxf_form_button_text', true );
             $notify_email    = get_post_meta( $post->ID, '_isxf_form_notify_email', true );
+            $email_color     = get_post_meta( $post->ID, '_isxf_form_email_color', true );
             
             if ( ! is_array($fields) || empty($fields) ) {
                 $fields = [[ 'name' => 'your_name', 'label' => __( 'Your Name', 'insightx-form' ), 'type' => 'text', 'width' => '100', 'options' => '', 'required' => 'yes' ]];
@@ -416,6 +417,7 @@ class Admin {
                 'btn_custom_css'  => is_string( $btn_custom_css ) ? $btn_custom_css : '',
                 'btn_label'       => is_string( $btn_label ) ? $btn_label : '',
                 'notify_email'    => is_string( $notify_email ) ? $notify_email : '',
+                'email_color'     => is_string( $email_color ) ? $email_color : '',
             ] );
         }
 
@@ -560,8 +562,8 @@ class Admin {
                 update_post_meta( $post_id, '_isxf_form_button_color', $color ? $color : '' );
             }
 
-            // Button style extras: text/hover colors, radius, font size, advanced CSS.
-            foreach ( [ 'isxf_form_button_text_color' => '_isxf_form_button_text_color', 'isxf_form_button_hover_color' => '_isxf_form_button_hover_color' ] as $field => $meta ) {
+            // Email accent + button style extras: text/hover colors, radius, font size, advanced CSS.
+            foreach ( [ 'isxf_form_email_color' => '_isxf_form_email_color', 'isxf_form_button_text_color' => '_isxf_form_button_text_color', 'isxf_form_button_hover_color' => '_isxf_form_button_hover_color' ] as $field => $meta ) {
                 if ( isset( $_POST[ $field ] ) ) {
                     $color = sanitize_hex_color( wp_unslash( $_POST[ $field ] ) );
                     update_post_meta( $post_id, $meta, $color ? $color : '' );

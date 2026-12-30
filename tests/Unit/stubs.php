@@ -111,6 +111,16 @@ if ( ! function_exists( 'apply_filters' ) ) {
     }
 }
 
+if ( ! function_exists( 'sanitize_hex_color' ) ) {
+    /**
+     * @param string $color Color to check.
+     * @return string|null The color when it is #rgb or #rrggbb.
+     */
+    function sanitize_hex_color( $color ) {
+        return preg_match( '/^#([A-Fa-f0-9]{3}){1,2}$/D', $color ) ? $color : null;
+    }
+}
+
 if ( ! function_exists( 'add_action' ) ) {
     /**
      * No-op — unit tests never trigger hooks.

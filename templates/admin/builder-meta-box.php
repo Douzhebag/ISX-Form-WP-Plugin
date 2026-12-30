@@ -16,6 +16,7 @@
  * @var string $btn_font_size   Button font size in px ('' = default 16).
  * @var string $btn_label       Submit button text ('' = default "Submit Form").
  * @var string $notify_email    Who is notified of this form's submissions ('' = site-wide setting).
+ * @var string $email_color    Accent color of this form's emails (hex, '' = default blue).
  * @var string $btn_custom_css  Advanced custom CSS for the button (sanitized).
  */
 ?>
@@ -70,6 +71,12 @@
                     <option value="custom" <?php selected($email_type, 'custom'); ?>><?php esc_html_e( '✏️ Custom Template', 'insightx-form' ); ?></option>
                 </select>
                 <p class="description" style="margin-top:5px;"><?php esc_html_e( 'Select the email content format to send back to the customer when this form is submitted', 'insightx-form' ); ?></p>
+
+                <div style="margin-top:12px;">
+                    <label for="isxf-email-color" style="display:block; font-size:12px; margin-bottom:4px;"><?php esc_html_e( 'Email color', 'insightx-form' ); ?></label>
+                    <input type="text" name="isxf_form_email_color" id="isxf-email-color" value="<?php echo esc_attr( $email_color ); ?>" data-default-color="#0079ff">
+                    <p class="description" style="margin-top:4px;"><?php esc_html_e( 'Pick a preset or any color. Used in the customer reply and the admin notification of this form. Leave empty for the default blue.', 'insightx-form' ); ?></p>
+                </div>
 
                 <div class="isxf-email-tools" style="margin-top: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                     <button type="button" class="button" id="isxf-email-preview-btn"><?php esc_html_e( '👁️ Preview', 'insightx-form' ); ?></button>

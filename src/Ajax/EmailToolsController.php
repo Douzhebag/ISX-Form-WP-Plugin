@@ -87,7 +87,7 @@ class EmailToolsController extends AbstractAjaxController {
     /**
      * Read and sanitize the shared request payload.
      *
-     * @return array{template_type:string, form_id:int, entry_data:array, subject:string, body:string}
+     * @return array{template_type:string, form_id:int, entry_data:array, subject:string, body:string, color:string}
      */
     private function parse_request() {
         $template_type = isset( $_POST['template'] ) ? sanitize_key( $_POST['template'] ) : 'booking';
@@ -107,6 +107,7 @@ class EmailToolsController extends AbstractAjaxController {
             'entry_data'    => $this->build_sample_entry_data( $this->get_posted_fields() ),
             'subject'       => $subject,
             'body'          => $body,
+            'color'         => isset( $_POST['color'] ) ? (string) sanitize_hex_color( wp_unslash( $_POST['color'] ) ) : '',
         ];
     }
 
@@ -207,6 +208,7 @@ class EmailToolsController extends AbstractAjaxController {
         $template_type = $request['template_type'];
         $form_id      = $request['form_id'];
         $entry_data   = $request['entry_data'];
+        $color        = $request['color'];
 
         $result = [
             'subject'          => '',
@@ -219,20 +221,20 @@ class EmailToolsController extends AbstractAjaxController {
             $raw_subject = $request['subject'] !== '' ? $request['subject'] : __( 'Thank you for contacting us - {site_name}', 'insightx-form' );
             $raw_body    = $request['body'] !== '' ? $request['body'] : '{all_fields}';
             $result['subject'] = $this->process_merge_tags( $raw_subject, $entry_data, $form_id );
-            $result['html']    = $this->wrap_in_email_layout( $this->process_merge_tags( $raw_body, $entry_data, $form_id ), $form_id );
+            $result['html']    = $this->wrap_in_email_layout( $this->process_merge_tags( $raw_body, $entry_data, $form_id ), $form_id, $color );
         } elseif ( $template_type === 'inquiry' ) {
             /* translators: %s: site name. */
             $result['subject'] = sprintf( __( 'We have received your message - %s', 'insightx-form' ), $site_name );
-            $result['html']    = $this->get_general_inquiry_email_template( $entry_data );
+            $result['html']    = $this->get_general_inquiry_email_template( $entry_data, $color );
             // Merge-tag source for the "edit from this template" copy action.
             $result['editable_subject'] = __( 'We have received your message - {site_name}', 'insightx-form' );
             $result['editable_body']    = Template::get( 'emails/inquiry', [ 'body_only' => true ] );
         } else {
             /* translators: %s: site name. */
             $result['subject'] = sprintf( __( 'Room booking confirmation - %s', 'insightx-form' ), $site_name );
-            $result['html']    = $this->get_hotel_booking_email_template( $entry_data );
+            $result['html']    = $this->get_hotel_booking_email_template( $entry_data, $color );
             $result['editable_subject'] = __( 'Room booking confirmation - {site_name}', 'insightx-form' );
-            $result['editable_body']    = Template::get( 'emails/booking', [ 'body_only' => true ] );
+            $result['editable_body']    = Template::get( 'emails/booking', [ 'body_only' => true, 'colors' => $this->email_colors( $color ) ] );
         }
 
         return $result;

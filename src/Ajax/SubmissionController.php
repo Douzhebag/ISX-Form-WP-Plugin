@@ -177,6 +177,7 @@ class SubmissionController extends AbstractAjaxController {
         $this->hook_smtp();
 
         $site_name = get_bloginfo( 'name' );
+        $email_color = get_post_meta( $form_id, '_isxf_form_email_color', true );
         $customer_sent = false;
         $admin_sent = false;
         $error_message = '';
@@ -189,17 +190,17 @@ class SubmissionController extends AbstractAjaxController {
             if ( $email_type === 'inquiry' ) {
                 /* translators: %s: site name. */
                 $email_subject = sprintf( __( 'We have received your message - %s', 'insightx-form' ), $site_name );
-                $email_body = $this->get_general_inquiry_email_template( $entry_data );
+                $email_body = $this->get_general_inquiry_email_template( $entry_data, $email_color );
             } elseif ( $email_type === 'custom' ) {
                 $raw_subject = get_post_meta( $form_id, '_isxf_form_email_subject', true );
                 $raw_body    = get_post_meta( $form_id, '_isxf_form_email_body', true );
                 $email_subject = $this->process_merge_tags( $raw_subject ?: __( 'Thank you for contacting us - {site_name}', 'insightx-form' ), $entry_data, $form_id );
                 $processed_body = $this->process_merge_tags( $raw_body ?: '{all_fields}', $entry_data, $form_id );
-                $email_body = $this->wrap_in_email_layout( $processed_body, $form_id );
+                $email_body = $this->wrap_in_email_layout( $processed_body, $form_id, $email_color );
             } else {
                 /* translators: %s: site name. */
                 $email_subject = sprintf( __( 'Room booking confirmation - %s', 'insightx-form' ), $site_name );
-                $email_body = $this->get_hotel_booking_email_template( $entry_data );
+                $email_body = $this->get_hotel_booking_email_template( $entry_data, $email_color );
             }
 
             $headers = [ 'Content-Type: text/html; charset=UTF-8' ];
@@ -219,7 +220,7 @@ class SubmissionController extends AbstractAjaxController {
             $form_title = get_the_title( $form_id );
             /* translators: 1: form title, 2: site name. */
             $admin_subject = sprintf( __( '[Submission] %1$s - from %2$s', 'insightx-form' ), $form_title, $site_name );
-            $admin_body = $this->get_admin_notification_template( $entry_data, $form_title, $user_ip );
+            $admin_body = $this->get_admin_notification_template( $entry_data, $form_title, $user_ip, $email_color );
 
             $admin_headers = [ 'Content-Type: text/html; charset=UTF-8' ];
 
